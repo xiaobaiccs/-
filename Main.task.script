@@ -1,0 +1,2764 @@
+def Main():
+  # Preamble Script.
+  # Test Preamble Script To Be Added In The Future.
+  set_safety_mode_transition_hardness(1)
+  # Configuration Preamble Script.
+  # Configuration variables.
+  # 
+  global alarm_status
+  alarm_status = 0
+  # 
+  global cnc_01_cam_far
+  cnc_01_cam_far = [0.688, -0.13389, 0.46908, 3.14159, -0.00012, -3.14134]
+  # 
+  global cnc_01_cam_far_template
+  cnc_01_cam_far_template = [0.75512, -0.05409, 0.06596, -3.13061, 0.04733, -1.56765]
+  # 
+  global cnc_01_cam_near
+  cnc_01_cam_near = [0.68876, -0.13606, 0.32842, 3.14159, -0.00012, -3.14134]
+  # 
+  global cnc_01_cam_near_template
+  cnc_01_cam_near_template = [0.74786, -0.02674, 0.05991, -3.13252, 0.06041, -1.56069]
+  # 
+  global cnc_cam_far
+  cnc_cam_far = [0.69141, -0.15761, 0.48121, -3.1312, 0.03874, -3.13284]
+  # 
+  global cnc_cam_far_template
+  cnc_cam_far_template = [0.76744, -0.04622, 0.06752, -3.11985, 0.04854, -1.55364]
+  # 
+  global cnc_cam_near
+  cnc_cam_near = [0.69782, -0.16046, 0.33151, -3.13121, 0.0394, -3.13282]
+  # 
+  global cnc_cam_near_template
+  cnc_cam_near_template = [0.76744, -0.05449, 0.06785, -3.124, 0.04393, -1.5556]
+  # 
+  global cnc_pick
+  cnc_pick = [-0.61655, 0.24745, 0.39131, 3.13942, 0.01808, -1.54641]
+  # 
+  global cnc_pick_new
+  cnc_pick_new = [0.66694, 0.19089, 0.21444, -3.13367, 0.02113, 3.13964]
+  # 
+  global cnc_put
+  cnc_put = [-0.61655, 0.24745, 0.39131, 3.13942, 0.01808, -1.54641]
+  # 
+  global cnc_put_new
+  cnc_put_new = [0.36029, 0.04373, 0.20532, -3.13659, -0.00134, -2.62751]
+  # 
+  global Recv_01_cam_table_far
+  Recv_01_cam_table_far = [0.75512, -0.05409, 0.06596, -3.13061, 0.04733, -1.56765]
+  # 
+  global Recv_01_cam_table_near
+  Recv_01_cam_table_near = [0.74786, -0.02674, 0.05991, -3.13252, 0.06041, -1.56069]
+  # 
+  global Recv_Cam
+  Recv_Cam = "TRRP00000R00000045(005,767326,-32603,67809,-178981,2650,-89359)"
+  # 
+  global Recv_Cam_table
+  Recv_Cam_table = [0.76733, -0.0326, 0.06781, -3.12381, 0.04625, -1.55961]
+  # 
+  global Recv_cam_table_far
+  Recv_cam_table_far = [-0.29378, 0.17694, -0.03431, -178.75424, 2.78114, -89.01701]
+  # 
+  global Recv_cam_table_near
+  Recv_cam_table_near = [-0.29331, 0.17744, -0.03491, -178.99202, 2.517, -89.12932]
+  # 
+  global rx
+  rx = 0.01101
+  # 
+  global ry
+  ry = 0.133
+  # 
+  global rz
+  rz = 0.22968
+  # 
+  global Send_Cam
+  Send_Cam = "TRR10000696046-013377600334520-017838900002444-0179768"
+  # 
+  global station_number
+  station_number = 2
+  # 
+  global suffix
+  suffix = "_02"
+  # 
+  global x
+  x = 1060.63599
+  # 
+  global y
+  y = 210.043
+  # 
+  global z
+  z = 102.719
+  # 
+  global current_cam_pose
+  current_cam_pose = 2
+  # 
+  global Conversion_method
+  Conversion_method = 1
+  # 
+  global cnc_01_pick_new
+  cnc_01_pick_new = [0.36029, 0.04373, 0.20532, -3.13659, -0.00134, -2.62751]
+  # 
+  global cnc_01_put_new
+  cnc_01_put_new = [0.36029, 0.04373, 0.20532, -3.13659, -0.00134, -2.62751]
+  # 
+  global config_pose_var
+  config_pose_var = [0.06855, 0.23759, 0.17689, -3.14151, 0.0047, -1.08164]
+  global config_pose_var_1
+  config_pose_var_1 = [0.06855, 0.23759, 0.22689, -3.14151, 0.0047, -1.08164]
+  global config_pose_var_2
+  config_pose_var_2 = [0.2135, -0.8351, 0.30723, 3.13476, -0.0109, -1.61458]
+  global config_pose_var_3
+  config_pose_var_3 = [0.06581, -0.62644, 0.33093, 3.12714, 0.08229, -2.05562]
+  global config_pose_var_4
+  config_pose_var_4 = [0.06581, -0.62644, 0.33093, 3.12714, 0.08229, -2.05562]
+  global config_pose_var_5
+  config_pose_var_5 = [0.19375, -0.68561, 0.3072, 3.13466, -0.01088, -1.6146]
+  global config_pose_var_6
+  config_pose_var_6 = [0.2377, -0.68649, 0.27804, 3.13457, -0.01074, -1.61458]
+  global config_pose_var_7
+  config_pose_var_7 = [0.03303, -0.84432, 0.14794, 3.13455, -0.01076, -1.61461]
+  # 
+  global cnc_02_cam_far
+  cnc_02_cam_far = [0.69141, -0.15761, 0.48121, -3.1312, 0.03874, -3.13284]
+  # 
+  global cnc_02_cam_far_template
+  cnc_02_cam_far_template = [0.76744, -0.04622, 0.06752, -3.11985, 0.04854, -1.55364]
+  # 
+  global cnc_02_cam_near
+  cnc_02_cam_near = [0.69782, -0.16046, 0.33151, -3.13121, 0.0394, -3.13282]
+  # 
+  global cnc_02_cam_near_template
+  cnc_02_cam_near_template = [0.76744, -0.05449, 0.06785, -3.124, 0.04393, -1.5556]
+  # 
+  global cnc_02_pick
+  cnc_02_pick = [-0.61655, 0.24745, 0.39131, 3.13942, 0.01808, -1.54641]
+  # 
+  global cnc_02_put
+  cnc_02_put = [-0.61655, 0.24745, 0.39131, 3.13942, 0.01808, -1.54641]
+  # 
+  global Recv_02_cam_table_far
+  Recv_02_cam_table_far = [0.76744, -0.04622, 0.06752, -3.11985, 0.04854, -1.55364]
+  # 
+  global Recv_02_cam_table_near
+  Recv_02_cam_table_near = [0.76744, -0.05449, 0.06785, -3.124, 0.04393, -1.5556]
+  # 
+  global cnc_02_pick_new
+  cnc_02_pick_new = [0.01435, -0.76107, 0.16512, -3.12391, 0.00711, -1.57542]
+  # 
+  global cnc_02_put_new
+  cnc_02_put_new = [0.01435, -0.76107, 0.16512, -3.12391, 0.00711, -1.57542]
+  # 来料层数5-7
+  global u26469u26009u23618u25968
+  u26469u26009u23618u25968 = 7
+  # 
+  global u24490u29615u27425u25968
+  u24490u29615u27425u25968 = 0
+  # 
+  global u24403u21069u23618u25968
+  u24403u21069u23618u25968 = 7
+  # 
+  global config_pose_var_8
+  config_pose_var_8 = [0.03017, 0.62838, 0.32578, -3.13946, 0.01236, 0.02143]
+  global config_pose_var_9
+  config_pose_var_9 = [0.03202, 0.63391, 0.17677, -3.13973, 0.01232, 0.02151]
+  global config_pose_var_10
+  config_pose_var_10 = [0.14184, 0.67557, 0.13799, -3.13981, 0.0129, 0.01314]
+  # 
+  global cnc_03_cam_far
+  cnc_03_cam_far = [0.47942, 0.25766, 0.37748, -3.14149, -0.00013, 3.09775]
+  # 
+  global cnc_03_cam_far_template
+  cnc_03_cam_far_template = [0.54481, 0.36819, -0.0377, 3.14046, 0.04561, -1.61633]
+  # 
+  global cnc_03_cam_near
+  cnc_03_cam_near = [0.48023, 0.2537, 0.22914, -3.14148, -0.00014, 3.09779]
+  # 
+  global cnc_03_cam_near_template
+  cnc_03_cam_near_template = [0.54433, 0.35961, -0.03748, 3.1402, 0.04868, -1.61867]
+  # 
+  global cnc_03_pick
+  cnc_03_pick = [0.3666, -0.76093, 0.37453, -3.14149, 0.00541, -3.11905]
+  # 
+  global cnc_03_put
+  cnc_03_put = [0.3666, -0.76093, 0.37453, -3.14149, 0.00541, -3.11905]
+  # 
+  global Recv_03_cam_table_far
+  Recv_03_cam_table_far = [0.54481, 0.36819, -0.0377, 3.14046, 0.04561, -1.61633]
+  # 
+  global Recv_03_cam_table_near
+  Recv_03_cam_table_near = [0.54433, 0.35961, -0.03748, 3.1402, 0.04868, -1.61867]
+  # 
+  global cnc_03_pick_new
+  cnc_03_pick_new = [0.01435, -0.76107, 0.16512, -3.12391, 0.00711, -1.57542]
+  # 
+  global cnc_03_put_new
+  cnc_03_put_new = [0.01435, -0.76107, 0.16512, -3.12391, 0.00711, -1.57542]
+  # 
+  global cnc_04_cam_far
+  cnc_04_cam_far = [0.24176, -0.67955, 0.23294, 3.13448, -0.01068, -1.61458]
+  # 
+  global cnc_04_cam_far_template
+  cnc_04_cam_far_template = [0.50691, -0.74829, -0.24076, -3.13843, -0.0233, -0.00037]
+  # 
+  global cnc_04_cam_near
+  cnc_04_cam_near = [0.24177, -0.65957, 0.20376, 3.13462, -0.01087, -1.61458]
+  # 
+  global cnc_04_cam_near_template
+  cnc_04_cam_near_template = [0.4734, -0.78298, -0.24057, -3.13672, 0.00194, 0.03464]
+  # 
+  global cnc_04_pick
+  cnc_04_pick = [0.20851, 0.7683, 0.19946, -3.14007, 0.01296, 0.01299]
+  # 
+  global cnc_04_put
+  cnc_04_put = [0.20851, 0.7683, 0.19946, -3.14007, 0.01296, 0.01299]
+  # 
+  global Recv_04_cam_table_far
+  Recv_04_cam_table_far = [0.50691, -0.74829, -0.24076, -3.13843, -0.0233, -0.00037]
+  # 
+  global Recv_04_cam_table_near
+  Recv_04_cam_table_near = [0.50737, -0.74831, -0.24171, -3.13671, -0.02175, -0.00248]
+  # 
+  global cnc_04_pick_new
+  cnc_04_pick_new = [0.01435, -0.76107, 0.16512, -3.12391, 0.00711, -1.57542]
+  # 
+  global cnc_04_put_new
+  cnc_04_put_new = [0.01435, -0.76107, 0.16512, -3.12391, 0.00711, -1.57542]
+  # 
+  global cnc_05_cam_far
+  cnc_05_cam_far = [-0.40216, 0.24046, 0.5585, -3.1395, 0.01295, 1.57922]
+  # 
+  global cnc_05_cam_far_template
+  cnc_05_cam_far_template = [-0.67405, 0.33257, -0.00238, -3.12742, 0.00215, 0.06208]
+  # 
+  global cnc_05_cam_near
+  cnc_05_cam_near = [-0.40217, 0.24046, 0.47823, -3.13947, 0.01294, 1.57922]
+  # 
+  global cnc_05_cam_near_template
+  cnc_05_cam_near_template = [-0.67519, 0.3322, -0.00301, -3.12283, -0.00028, 0.06175]
+  # 
+  global cnc_05_pick
+  cnc_05_pick = [-0.72006, -0.09772, 0.42238, -3.13724, 0.01801, 0.02118]
+  # 
+  global cnc_05_put
+  cnc_05_put = [-0.72006, -0.09772, 0.42238, -3.13724, 0.01801, 0.02118]
+  # 
+  global Recv_05_cam_table_far
+  Recv_05_cam_table_far = [-0.67405, 0.33257, -0.00238, -179.18797, 0.12319, 3.55692]
+  # 
+  global Recv_05_cam_table_near
+  Recv_05_cam_table_near = [-0.67519, 0.3322, -0.00301, -178.92497, -0.01604, 3.53801]
+  # 
+  global cnc_05_pick_new
+  cnc_05_pick_new = [-0.72324, -0.09654, 0.4203, -3.13944, 0.01303, 0.01767]
+  # 
+  global cnc_05_put_new
+  cnc_05_put_new = [-0.72324, -0.09654, 0.4203, -3.13944, 0.01303, 0.01767]
+  # 
+  global cnc_02_pick_2
+  cnc_02_pick_2 = [-0.5974, -0.19696, 0.39552, 3.13262, 0.01492, -1.54317]
+  # 
+  global cnc_02_put_2
+  cnc_02_put_2 = [-0.5974, -0.19696, 0.39552, 3.13262, 0.01492, -1.54317]
+  # 
+  global cnc_03_pksoak2_2Pickdrop
+  cnc_03_pksoak2_2Pickdrop = [-0.09397, -0.78588, 0.37258, 3.13591, 0.00512, -3.11755]
+  # 
+  global cnc_03_pksoak2_2punce
+  cnc_03_pksoak2_2punce = [-0.09395, -0.78624, 0.44289, 3.13568, 0.0051, -3.11755]
+  # 
+  global config_pose_var_11
+  config_pose_var_11 = [-0.09505, -0.77272, 0.4425, 3.14136, 0.00526, -3.11902]
+  global config_pose_var_12
+  config_pose_var_12 = [-0.09505, -0.77276, 0.37219, 3.14158, 0.00528, -3.11902]
+  # 
+  global cnc_02_pksoak1_2Pickdrop
+  cnc_02_pksoak1_2Pickdrop = [-0.60095, -0.21805, 0.3866, 3.14028, 0.01752, -1.54451]
+  # 
+  global cnc_02_pksoak1_2safe
+  cnc_02_pksoak1_2safe = [-0.60099, -0.21802, 0.44206, 3.14033, 0.01756, -1.54451]
+  # 
+  global u31532u19968u27425u25235u21462u26479u21495u35760u24518
+  u31532u19968u27425u25235u21462u26479u21495u35760u24518 = 1
+  # 
+  global u31532u20108u27425u25235u21462u26479u21495u35760u24518
+  u31532u20108u27425u25235u21462u26479u21495u35760u24518 = 2
+  # 
+  global u31532u19977u27425u25235u21462u26479u21495u35760u24518
+  u31532u19977u27425u25235u21462u26479u21495u35760u24518 = 3
+  # 
+  global u31532u22235u27425u25235u21462u26479u21495u35760u24518
+  u31532u22235u27425u25235u21462u26479u21495u35760u24518 = 4
+  # 
+  global u31532u20116u27425u25235u21462u26479u21495u35760u24518
+  u31532u20116u27425u25235u21462u26479u21495u35760u24518 = 5
+  # 
+  global u31532u20845u27425u25235u21462u26479u21495u35760u24518
+  u31532u20845u27425u25235u21462u26479u21495u35760u24518 = 6
+  # 
+  global u24403u21069u20572u36710u20301_u35843u24230
+  u24403u21069u20572u36710u20301_u35843u24230 = 1
+  # 
+  global u25235u25918AGVu32622u21488u39034u24207_u35843u24230
+  u25235u25918AGVu32622u21488u39034u24207_u35843u24230 = 1
+  # 
+  global no_row
+  no_row = 4
+  # 
+  global no_col
+  no_col = 3
+  # 
+  global curr_no_up
+  curr_no_up = 0
+  # 
+  global pick_dry_x
+  pick_dry_x = [0.66694, 0.19089, 0.21444, -3.13367, 0.02113, 3.13964]
+  # 
+  global pick_dry_xu19978u26041
+  pick_dry_xu19978u26041 = [0.66694, 0.19089, 0.28444, -3.13367, 0.02113, 3.13964]
+  set_tool_analog_io_work_mode(3)
+  set_tool_digital_io_work_mode(0)
+  set_tool_analog_input_domain(0)
+  set_tool_analog_output_domain(0)
+  set_tool_digital_io_config(0,0,False,False)
+  set_tool_digital_io_config(1,0,False,False)
+  set_tool_digital_io_config(2,0,False,False)
+  set_tool_digital_io_config(3,0,False,False)
+  tool_serial_config(False,115200,0,1,modbus_rtu = False,usage = 0)
+  set_tool_voltage(0)
+  set_tcp([0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+  set_payload(2.5, [0.0, 0.0, 0.03], [0.006083333333333335, 0.006083333333333335, 0.011125000000000003, 0.0, 0.0, 0.0])
+  modbus_add_signal("0.0.0.0", 1, 257, 2, "MODBUS_AGV_停车点位", False)
+  modbus_set_signal_update_frequency("MODBUS_AGV_停车点位", 25)
+  modbus_add_signal("0.0.0.0", 1, 256, 3, "任务状态", False)
+  modbus_set_signal_update_frequency("任务状态", 25)
+  modbus_add_signal("0.0.0.0", 1, 258, 3, "MODBUS_目标地址", False)
+  modbus_set_signal_update_frequency("MODBUS_目标地址", 25)
+  modbus_add_signal("0.0.0.0", 1, 261, 2, "MODBUS_抓取次数", False)
+  modbus_set_signal_update_frequency("MODBUS_抓取次数", 25)
+  modbus_add_signal("0.0.0.0", 1, 262, 2, "MODBUS_PickPoint", False)
+  modbus_set_signal_update_frequency("MODBUS_PickPoint", 25)
+  modbus_add_signal("0.0.0.0", 1, 263, 2, "MODBUS_抓放顺序", False)
+  modbus_set_signal_update_frequency("MODBUS_抓放顺序", 25)
+  modbus_add_signal("0.0.0.0", 1, 264, 2, "MODBUS_Start", False)
+  modbus_set_signal_update_frequency("MODBUS_Start", 25)
+  modbus_add_signal("0.0.0.0", 1, 265, 3, "MODBUS_WorkDone", False)
+  modbus_set_signal_update_frequency("MODBUS_WorkDone", 25)
+  modbus_add_signal("0.0.0.0", 1, 266, 3, "MODBUS_rack1_finish", False)
+  modbus_set_signal_update_frequency("MODBUS_rack1_finish", 25)
+  modbus_add_signal("0.0.0.0", 1, 267, 3, "MODBUS_rack2_finish", False)
+  modbus_set_signal_update_frequency("MODBUS_rack2_finish", 25)
+  modbus_add_signal("0.0.0.0", 1, 268, 3, "MODBUS_rack3_finish", False)
+  modbus_set_signal_update_frequency("MODBUS_rack3_finish", 25)
+  modbus_add_signal("0.0.0.0", 1, 269, 3, "MODBUS_rack4_finish", False)
+  modbus_set_signal_update_frequency("MODBUS_rack4_finish", 25)
+  modbus_add_signal("0.0.0.0", 1, 270, 3, "MODBUS_rack5_finish", False)
+  modbus_set_signal_update_frequency("MODBUS_rack5_finish", 25)
+  modbus_add_signal("0.0.0.0", 1, 271, 3, "MODBUS_rack6_finish", False)
+  modbus_set_signal_update_frequency("MODBUS_rack6_finish", 25)
+  modbus_add_signal("0.0.0.0", 1, 259, 2, "任务下发完成", False)
+  modbus_set_signal_update_frequency("任务下发完成", 25)
+  modbus_add_signal("0.0.0.0", 1, 260, 3, "任务执行状态", False)
+  modbus_set_signal_update_frequency("任务执行状态", 25)
+  modbus_add_signal("0.0.0.0", 1, 272, 2, "MODBUS_机台号", False)
+  modbus_set_signal_update_frequency("MODBUS_机台号", 25)
+  modbus_add_signal("0.0.0.0", 1, 273, 2, "MODBUS_TaskType", False)
+  modbus_set_signal_update_frequency("MODBUS_TaskType", 25)
+  modbus_add_signal("192.168.100.200", 0, 108, 3, "目标地址", False)
+  modbus_set_signal_update_frequency("目标地址", 10)
+  modbus_add_signal("192.168.100.200", 0, 15, 3, "运行状态", False)
+  modbus_set_signal_update_frequency("运行状态", 25)
+  modbus_add_signal("192.168.100.200", 0, 28, 3, "当前地址", False)
+  modbus_set_signal_update_frequency("当前地址", 25)
+  modbus_set_runstate_dependent_choice("任务状态",0)
+  modbus_set_runstate_dependent_choice("MODBUS_目标地址",0)
+  modbus_set_runstate_dependent_choice("MODBUS_WorkDone",0)
+  modbus_set_runstate_dependent_choice("MODBUS_rack1_finish",0)
+  modbus_set_runstate_dependent_choice("MODBUS_rack2_finish",0)
+  modbus_set_runstate_dependent_choice("MODBUS_rack3_finish",0)
+  modbus_set_runstate_dependent_choice("MODBUS_rack4_finish",0)
+  modbus_set_runstate_dependent_choice("MODBUS_rack5_finish",0)
+  modbus_set_runstate_dependent_choice("MODBUS_rack6_finish",0)
+  modbus_set_runstate_dependent_choice("任务执行状态",0)
+  modbus_set_runstate_dependent_choice("目标地址",0)
+  modbus_set_runstate_dependent_choice("运行状态",0)
+  modbus_set_runstate_dependent_choice("当前地址",0)
+  set_standard_analog_input_domain(0, 1)
+  set_standard_analog_input_domain(1, 1)
+  set_standard_analog_output_domain(0, 0)
+  set_standard_analog_output_domain(1, 0)
+  set_input_actions_to_default()
+  set_gravity([0.0, 0.0, 9.82])
+  # Frame variables.
+  global u28024u278731u22352u26631u31995
+  u28024u278731u22352u26631u31995 = [0.4029985219921156, 0.01644156748425452, 0.7926070630014929, 6.501508802275909E-6, 7.27612627737243E-6, -1.597174653905158E-5]
+  # Temporary frame variables.
+  # Conveyor Config
+  ####
+  # 1. trim end
+  # 2. change halt to halt()
+  # 3. change p variable to simple pose variable
+  ###
+  # Change
+  # visor_xml_rpc_client = rpc_factory("xmlrpc", "http://127.0.0.1:" + to_str(46617) + "/RPC2")
+  visor_xml_rpc_client = rpc_factory("xmlrpc", "http://127.0.0.1:" + to_str(46617) + "/RPC2")
+  
+  #######################################
+  # Settings
+  visor__errInterrupt = True
+  visor__debugLvl = 0
+  retry = False
+  retry_times = 0
+  is_output = False
+  
+  #######################################
+  # Variables
+  visor__varSendReqOk = [False, False, False, False, False, False, False, False]
+  visor__varRespOk = [False, False, False, False, False, False, False, False]
+  visor__partsFound = [0, 0, 0, 0, 0, 0, 0, 0]
+  visor__objPos_1 = [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0],
+                     [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0],
+                     [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]]
+  visor__objPos_2 = [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0],
+                     [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0],
+                     [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]]
+  visor__objPos_3 = [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0],
+                     [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0],
+                     [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]]
+  visor__objPos_4 = [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0],
+                     [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0],
+                     [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]]
+  visor__objPos_5 = [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0],
+                     [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0],
+                     [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]]
+  visor__objPos_6 = [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0],
+                     [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0],
+                     [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]]
+  visor__objPos_7 = [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0],
+                     [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0],
+                     [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]]
+  visor__objPos_8 = [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0],
+                     [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0],
+                     [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]]
+  visor__easyPickNodeId = ""
+  visor__easyPickDeviceId = 0
+  
+  
+  #######################################
+  # Public functions
+  def visor_isSendReqOk(device_id):
+      visor__checkDeviceId(device_id)
+      return visor__varSendReqOk[device_id - 1]
+  
+  
+  def visor_isResponseOk(device_id):
+      visor__checkDeviceId(device_id)
+      return visor__varRespOk[device_id - 1]
+  
+  
+  def visor_getResponse(device_id):
+      visor__checkDeviceId(device_id)
+      return visor_xml_rpc_client.Update.getResponse(device_id - 1)
+  
+  
+  def visor_terminal(device_id, request, opt_timeout=0):
+      retry_times = 3
+      retry_times = 0
+      visor__checkDeviceId(device_id)
+      while (not visor__sendRequest(device_id - 1, opt_timeout, request)):
+          if visor__popup("发送终端请求失败"):
+              # 失败由用户处理时
+              if retry_times > 0 and False:
+                  textmsg("Sensorpart相机执行终端指令失败，正在尝试重试" + "，重试倒数第" + str(retry_times) + "次")
+                  retry_times -= 1
+                  sleep(0.1)
+                  continue
+              else:
+                  if False:
+                      pass
+                      sleep(0.01)
+                  textmsg("执行失败")
+                  return False
+      textmsg("执行成功")
+      return True
+  
+  
+  def visor_changeJob(device_id, jobName, opt_timeout=0):
+      visor__checkDeviceId(device_id)
+      visor__sendReqWaitSuccess(device_id - 1, opt_timeout, "CJN1" + visor__valToStr(str_len(jobName), 3) + jobName,
+                                "Send change job request failed", "Change job failed")
+  
+  
+  def visor_trigger(device_id, opt_timeout=0, opt_setup="fix"):
+      visor__checkDeviceId(device_id)
+  
+      # Reset variables
+      visor__partsFound[device_id - 1] = 0
+  
+      # Execute trigger
+      if (opt_setup == "arm"):
+          visor__sendReqWaitSuccess(device_id - 1, opt_timeout, "TRR100" + visor__poseToVisorStr(get_actual_tcp_pose()),
+                                    "Send trigger failed", "Trigger not successful")
+      else:
+          visor__sendReqWaitSuccess(device_id - 1, opt_timeout, "TRX00", "Send trigger failed", "Trigger not successful")
+  
+      # Parse trigger response
+      if (not visor_xml_rpc_client.Update.parseTriggerResult(device_id - 1)):
+          visor__logMsg("VISOR, unable to parse trigger result, maybe wrong format", True)
+          visor__popup("触发响应不正确<br>您是否在 SensoConfig 中为使用的检测器正确配置了报文？")
+          halt()
+      visor__partsFound[device_id - 1] = visor_xml_rpc_client.Update.getTriggerPartsFound(device_id - 1)
+      textmsg("Device " + to_str(device_id) + " parts found: " + to_str(visor__partsFound[device_id - 1]))
+      i = 0
+      while (i < visor__partsFound[device_id - 1]):
+          visor__setObjPos(device_id, visor_xml_rpc_client.Update.getTriggerObjPos(device_id - 1, i), i)
+          i = i + 1
+  
+  
+  def visor_partsFound(device_id):
+      visor__checkDeviceId(device_id)
+      return visor__partsFound[device_id - 1]
+  
+  
+  def visor_resetResult(device_id):
+      visor__checkDeviceId(device_id)
+      visor__partsFound[device_id - 1] = 0
+  
+  
+  def visor_getObjPos(device_id, idx):
+      visor__checkDeviceId(device_id)
+      visor__checkResultIdx(idx)
+      return visor__getObjPos(device_id, idx)
+  
+  
+  # Change
+  # def visor_getPose2d(device_id, idx, opt_refPose=p[0, 0, 0, 0, 0, 0]):
+  def visor_getPose2d(device_id, idx, opt_refPose=[0, 0, 0, 0, 0, 0]):
+      visor__checkDeviceId(device_id)
+      visor__checkResultIdx(idx)
+      objPos = visor__getObjPos(device_id, idx)
+      # Change
+      # refPose = pose_trans(opt_refPose, p[0, 0, 0, 0, 0, d2r(objPos[5])])
+      refPose = pose_trans(opt_refPose, [0, 0, 0, 0, 0, d2r(objPos[5])])
+  
+      # Change
+      # return p[objPos[0] / 1000, objPos[1] / 1000, refPose[2], refPose[3], refPose[4], refPose[5]]
+      return [objPos[0] / 1000, objPos[1] / 1000, refPose[2], refPose[3], refPose[4], refPose[5]]
+  
+  
+  def visor_getPose3d(device_id, idx):
+      visor__checkDeviceId(device_id)
+      visor__checkResultIdx(idx)
+      objPos = visor__getObjPos(device_id, idx)
+      # Change
+      # angles = rpy2rotvec([d2r(objPos[3]), d2r(objPos[4]), d2r(objPos[5])])
+      angles = [d2r(objPos[3]), d2r(objPos[4]), d2r(objPos[5])]
+  
+      # Change
+      # return p[objPos[0] / 1000, objPos[1] / 1000, objPos[2] / 1000, angles[0], angles[1], angles[2]]
+      return [objPos[0] / 1000, objPos[1] / 1000, objPos[2] / 1000, angles[0], angles[1], angles[2]]
+  
+  
+  def visor_getAdditionalData(device_id, opt_idx=999):
+      visor__checkDeviceId(device_id)
+      return visor_xml_rpc_client.Update.getTriggerAdditionalData(device_id - 1, opt_idx)
+  
+  
+  def visor_getCalibSetImgPose(setNo):
+      return visor_xml_rpc_client.Update.getCalibSetImagePose(setNo)
+  
+  
+  def visor_easyPickUpdate(device_id, param, value):
+      visor__checkDeviceId(device_id)
+      # Change
+      # return visor_xml_rpc_client.Update.setEasyPickUpdate(device_id - 1, param, to_str(value))
+      try:
+          return visor_xml_rpc_client.Update.setEasyPickUpdate(device_id - 1, param, to_str(value))
+      except Exception as e:
+          textmsg("EasyPickUpdate error: " + to_str(e))
+  
+  
+  def visor_activateOffset(device_id, detector_no, offset_mode, opt_timeout=0):
+      visor__checkDeviceId(device_id)
+  
+      # Check detector number
+      if (detector_no < 0) or (detector_no > 999):
+          visor__logMsg("VISOR, invalid detector no: " + to_str(detector_no), True)
+          visor__popup("Invalid detector no")
+          halt()
+  
+      # Check offset_mode
+      if (offset_mode != 0) and (offset_mode != 3):
+          visor__logMsg("VISOR, invalid offset mode: " + to_str(offset_mode), True)
+          visor__popup("Invalid offset mode")
+          halt()
+  
+      # Send request
+      spp_request = "SPP" + visor__valToStr(detector_no, 3) + "030" + "00001" + to_str(offset_mode)
+      visor__sendReqWaitSuccess(device_id - 1, opt_timeout, spp_request, "Activate offset failed",
+                                "Activate offset failed")
+  
+      return visor__varRespOk[device_id - 1]
+  
+  
+  def visor_teachOffset(device_id, detector_no, offset_pose, opt_timeout=0):
+      visor__checkDeviceId(device_id)
+  
+      # Check detector number
+      if (detector_no < 0) or (detector_no > 999):
+          visor__logMsg("VISOR, invalid detector no: " + to_str(detector_no), True)
+          visor__popup("Invalid detector nr")
+          halt()
+  
+      # Send request
+      spp_request = "SPP" + visor__valToStr(detector_no, 3) + "035" + "00048" + visor__poseToVisorStr(offset_pose)
+      visor__sendReqWaitSuccess(device_id - 1, opt_timeout, spp_request, "Teach offset failed", "Teach offset failed")
+  
+      return visor__varRespOk[device_id - 1]
+  
+  
+  def visor_calcCenter3d(device_id, visor1_pose, visor2_pose, opt_timeout=0):
+      visor__checkDeviceId(device_id)
+  
+      # Change
+      # rf_mf_pose = p[0, 0, 0, 0, 0, 0]
+      # mid_pose = p[0, 0, 0, 0, 0, 0]
+      rf_mf_pose = [0, 0, 0, 0, 0, 0]
+      mid_pose = [0, 0, 0, 0, 0, 0]
+  
+      # get rm_mf
+      visor__sendReqWaitSuccess(device_id - 1, opt_timeout, "CGP1015", "Calculate center 3D not successful",
+                                "Calculate center 3D not successful")
+  
+      response = visor_xml_rpc_client.Update.getResponse(device_id - 1)
+      if (visor__varSendReqOk[device_id - 1] and visor__varRespOk[device_id - 1]):
+          loopIdx = 0
+          while (loopIdx < 6):
+              rf_mf_pose[loopIdx] = to_num(str_sub(response, 18 + (loopIdx * 8), 8)) / 1000
+              if (loopIdx > 2) and (loopIdx < 6):
+                  rf_mf_pose[loopIdx] = d2r(rf_mf_pose[loopIdx])
+              loopIdx = loopIdx + 1
+  
+      # Change
+      # axis_angle = rpy2rotvec([(rf_mf_pose[3]), (rf_mf_pose[4]), (rf_mf_pose[5])])
+      axis_angle = [(rf_mf_pose[3]), (rf_mf_pose[4]), (rf_mf_pose[5])]
+  
+      rf_mf_pose[3] = axis_angle[0]
+      rf_mf_pose[4] = axis_angle[1]
+      rf_mf_pose[5] = axis_angle[2]
+  
+      # invert rf_mf_pose
+      rm_mf_pose_inverse = pose_inv(rf_mf_pose)
+  
+      # transform visor poses to measurement frame
+      visor1_pose_trans = pose_trans(rm_mf_pose_inverse, visor1_pose)
+      visor2_pose_trans = pose_trans(rm_mf_pose_inverse, visor2_pose)
+  
+      # calculate angle in measurement frame
+      dx = (visor2_pose_trans[0] - visor1_pose_trans[0])
+      dy = (visor2_pose_trans[1] - visor1_pose_trans[1])
+      mid_pose[5] = atan(dy / dx)
+      # Change
+      # axis_angle = rpy2rotvec([(mid_pose[3]), (mid_pose[4]), (mid_pose[5])])
+      axis_angle = [(mid_pose[3]), (mid_pose[4]), (mid_pose[5])]
+  
+      mid_pose[3] = axis_angle[0]
+      mid_pose[4] = axis_angle[1]
+      mid_pose[5] = axis_angle[2]
+  
+      # transform back to robot frame
+      mid_pose = pose_trans(rf_mf_pose, mid_pose)
+  
+      # center of x, y, z
+      mid_pose[0] = (visor1_pose[0] + visor2_pose[0]) / 2
+      mid_pose[1] = (visor1_pose[1] + visor2_pose[1]) / 2
+      mid_pose[2] = (visor1_pose[2] + visor2_pose[2]) / 2
+  
+      return mid_pose
+  
+  
+  def visor_easyPickCheckIdent(node_id, device_id):
+      return (visor__easyPickNodeId == node_id) and (visor__easyPickDeviceId == device_id)
+  
+  
+  def visor_easyPickSetIdent(node_id, device_id):
+      visor__easyPickNodeId = node_id
+      visor__easyPickDeviceId = device_id
+  
+  
+  #######################################
+  # Private functions
+  def visor__checkDeviceId(device_id):
+      if (device_id < 1) or (device_id > 8):
+          visor__logMsg("VISOR, invalid device id: " + to_str(device_id), True)
+          visor__popup("无效的设备ID")
+          halt()
+  
+  
+  def visor__checkResultIdx(idx):
+      if (idx < 0) or (idx > 9):
+          visor__logMsg("VISOR, invalid result index: " + to_str(idx), True)
+          visor__popup("结果索引无效")
+          halt()
+  
+  
+  def visor__logMsg(message, important=False):
+      if (visor__debugLvl == 2) or important:
+          textmsg(message)
+  
+  
+  def visor__popup(message, warn=False, err=True):
+      if visor__errInterrupt:
+          popup(message, title="VISOR", warning=warn, error=err, blocking=True)
+      return (not visor__errInterrupt)
+  
+  
+  def visor__sendReqWaitSuccess(device_id, timeout, request, msgSendErr, msgRespErr):
+      while True:
+          if visor__sendRequest(device_id, timeout, request):
+              if visor__varRespOk[device_id]:
+                  return None
+              else:
+                  if visor__popup(msgRespErr, True, False):
+                      return None
+          else:
+              if visor__popup(msgSendErr):
+                  return None
+  
+  
+  def visor__sendRequest(device_id, timeout, request):
+      visor__logMsg("VISOR, send_request: " + request)
+      # Send request
+      visor__varSendReqOk[device_id] = visor_xml_rpc_client.Update.sendRequest(device_id, timeout, request)
+      visor__varRespOk[device_id] = visor_xml_rpc_client.Update.isResponseOk(device_id)
+      response = visor_xml_rpc_client.Update.getResponse(device_id)
+  
+      visor__logMsg("VISOR, response: " + response)
+      return visor__varSendReqOk[device_id]
+  
+  
+  def visor__valToStr(val, digits=0):
+      s = to_str(val)
+      delta = digits - str_len(s)
+      negative = False
+      if (str_at(s, 0) == "-"):
+          negative = True
+          s = str_sub(s, 1)
+      while (delta > 0):
+          s = "0" + s
+          delta = delta - 1
+      if negative:
+          s = "-" + s
+      return s
+  
+  
+  def visor__setObjPos(device_id, pose, idx):
+      if (device_id == 1):
+          visor__objPos_1[idx] = pose
+      elif (device_id == 2):
+          visor__objPos_2[idx] = pose
+      elif (device_id == 3):
+          visor__objPos_3[idx] = pose
+      elif (device_id == 4):
+          visor__objPos_4[idx] = pose
+      elif (device_id == 5):
+          visor__objPos_5[idx] = pose
+      elif (device_id == 6):
+          visor__objPos_6[idx] = pose
+      elif (device_id == 7):
+          visor__objPos_7[idx] = pose
+      elif (device_id == 8):
+          visor__objPos_8[idx] = pose
+  
+  
+  def visor__getObjPos(device_id, idx):
+      if (device_id == 1):
+          return visor__objPos_1[idx]
+      elif (device_id == 2):
+          return visor__objPos_2[idx]
+      elif (device_id == 3):
+          return visor__objPos_3[idx]
+      elif (device_id == 4):
+          return visor__objPos_4[idx]
+      elif (device_id == 5):
+          return visor__objPos_5[idx]
+      elif (device_id == 6):
+          return visor__objPos_6[idx]
+      elif (device_id == 7):
+          return visor__objPos_7[idx]
+      elif (device_id == 8):
+          return visor__objPos_8[idx]
+  
+  
+  def visor__poseToVisorStr(tcpPose, useAxisAngle=False):
+      # Change
+      # Convert to RPY, default VISOR configuration
+      # rpy = rotvec2rpy([tcpPose[3], tcpPose[4], tcpPose[5]])
+      rpy = [tcpPose[3], tcpPose[4], tcpPose[5]]
+  
+      poseStr = ""
+      i = 0
+      while (i < 6):
+          if (i > 2):
+              # Rotation, use RPY or axis angle and multiply by 1000
+              if (not useAxisAngle):
+                  tcpPose[i] = r2d(rpy[i - 3])
+              tcpPose[i] = floor(tcpPose[i] * 1000)
+          else:
+              # Location, convert to [mm] and multiply by 1000
+              tcpPose[i] = floor(tcpPose[i] * 1000000)
+          # Convert value to valid format (prefixing with '0')
+          # and add to pose string
+          poseStr = poseStr + visor__valToStr(tcpPose[i], 8)
+          i = i + 1
+      return poseStr
+  global visor_terminal_result
+  visor_terminal_result = False
+  # Set Node Preamble Script.
+  # Loop Node Preamble Script.
+  # Waypoint Node Preamble Script.
+  global u32534u24102u2642602u24037u20301u28857u20301_p
+  u32534u24102u2642602u24037u20301u28857u20301_p = [0.24986369538335723, -0.21176338277748274, 0.49405509364220884, -3.0560952379918027, 0.009688018915305796, -2.977637738537899]
+  global u32534u24102u2642602u24037u20301u28857u20301_q
+  u32534u24102u2642602u24037u20301u28857u20301_q = [-0.20540073180495252,-1.083456406006666,-1.9384819026296425,-1.6504943093557287,1.494572842692223,1.2003313391937236]
+  global u32534u24102u2642610u24037u20301u28857u20301_p
+  u32534u24102u2642610u24037u20301u28857u20301_p = [0.24986369538335723, -0.21176338277748274, 0.49405509364220884, -3.0560952379918027, 0.009688018915305796, -2.977637738537899]
+  global u32534u24102u2642610u24037u20301u28857u20301_q
+  u32534u24102u2642610u24037u20301u28857u20301_q = [-0.20540073180495252,-1.083456406006666,-1.9384819026296425,-1.6504943093557287,1.494572842692223,1.2003313391937236]
+  global u36335u28857_9_p
+  u36335u28857_9_p = [0.09371933087854327, 0.2476544577068265, 0.4578562299535135, 3.140911632648529, 0.0025583689693921886, -0.9326090721956736]
+  global u36335u28857_9_q
+  u36335u28857_9_q = [1.8061227840750307,-0.904641293851152,-2.092888459876777,-1.712772666808258,1.572425839650396,1.1679363583629183]
+  global u36335u28857_5_p
+  u36335u28857_5_p = [0.06856188279111998, 0.23756263311735853, 0.24375034437169743, -3.141563377520315, 0.004283565109127474, -1.0816416280704007]
+  global u36335u28857_5_q
+  u36335u28857_5_q = [1.9365311533659606,-0.9386598885433038,-2.6445788282005536,-1.1248956773228531,1.5712946077278072,1.447377577335776]
+  global u32534u24102u2642606u24037u20301u28857u20301_p
+  u32534u24102u2642606u24037u20301u28857u20301_p = [0.24986369538335723, -0.21176338277748274, 0.49405509364220884, -3.0560952379918027, 0.009688018915305796, -2.977637738537899]
+  global u32534u24102u2642606u24037u20301u28857u20301_q
+  u32534u24102u2642606u24037u20301u28857u20301_q = [-0.20540073180495252,-1.083456406006666,-1.9384819026296425,-1.6504943093557287,1.494572842692223,1.2003313391937236]
+  global u36335u28857_10_p
+  u36335u28857_10_p = [-0.07819486067625217, 0.24414690132687888, 0.46341668764555555, 3.140770994847691, 0.0033131333921514092, -0.932812608846133]
+  global u36335u28857_10_q
+  u36335u28857_10_q = [2.5012118783513366,-0.8789977553320514,-2.086591882191674,-1.743389997474995,1.5706279889162815,1.8632265123074803]
+  global u36335u28857_7_p
+  u36335u28857_7_p = [0.1695524896711334, 0.21750543583529786, 0.4116571729819531, 3.1406804736135565, 0.0019411515908709773, -1.5535630438374481]
+  global u36335u28857_7_q
+  u36335u28857_7_q = [1.479121465413025,-0.931497367413606,-2.202554754584391,-1.5765063547997347,1.5719140918758914,1.4618883201523183]
+  global u36335u28857_8_p
+  u36335u28857_8_p = [0.2332339511042884, 0.12537131830951845, 0.4578562299535135, 3.140911632648529, 0.002558368969392189, -1.648410428643761]
+  global u36335u28857_8_q
+  u36335u28857_8_q = [1.090321427626943,-0.904641293851152,-2.092888459876777,-1.712772666808258,1.572425839650396,1.1679363583629183]
+  global u32534u24102u2642608u24037u20301u28857u20301_p
+  u32534u24102u2642608u24037u20301u28857u20301_p = [0.24986369538335723, -0.21176338277748274, 0.49405509364220884, -3.0560952379918027, 0.009688018915305796, -2.977637738537899]
+  global u32534u24102u2642608u24037u20301u28857u20301_q
+  u32534u24102u2642608u24037u20301u28857u20301_q = [-0.20540073180495252,-1.083456406006666,-1.9384819026296425,-1.6504943093557287,1.494572842692223,1.2003313391937236]
+  global u39118u24178u26426u28857u203011_4_p
+  u39118u24178u26426u28857u203011_4_p = [0.3470009192966636, -0.2625090359032657, 0.2017346898589828, 3.1413970047539945, -9.143500188440457E-5, 3.0832701551892803]
+  global u39118u24178u26426u28857u203011_4_q
+  u39118u24178u26426u28857u203011_4_q = [-0.2980897953606328,-1.6852389002925725,-2.2867863315417165,-0.7404990299131298,1.5709646650837186,1.331029027392836]
+  global u39118u24178u26426u28857u203012_3_p
+  u39118u24178u26426u28857u203012_3_p = [0.8309535200174328, -0.14082143754738186, 0.2186047306180156, -3.131400661419717, 0.02147788943694124, -3.1271996234614376]
+  global u39118u24178u26426u28857u203012_3_q
+  u39118u24178u26426u28857u203012_3_q = [0.011066072607557022,-2.5347075956834284,-0.8464522863029182,-1.3097174261991662,1.5606758414068385,1.5674699662606173]
+  global u39118u24178u26426u28857u203012_4_p
+  u39118u24178u26426u28857u203012_4_p = [0.3662217247657341, -0.15632987759390052, 0.2114622384248189, -3.131417605564431, 0.021932960291950594, -3.1119266136718604]
+  global u39118u24178u26426u28857u203012_4_q
+  u39118u24178u26426u28857u203012_4_q = [-0.017457800085160225,-1.5747990449126317,-2.3794367460728636,-0.735765362998963,1.5616656693391038,1.523681863923738]
+  global u39118u24178u26426u28857u203011_1_p
+  u39118u24178u26426u28857u203011_1_p = [0.35530221956662045, 0.20356480272355967, 0.20176622002165814, 3.141297788491534, -5.441324133923422E-5, 3.082866955802372]
+  global u39118u24178u26426u28857u203011_1_q
+  u39118u24178u26426u28857u203011_1_q = [0.8927413214733599,-1.6264241893421023,-2.353748221160311,-0.7320080569703642,1.5710117997471598,2.522263376542407]
+  global u32534u24102u2642607u24037u20301u28857u20301_p
+  u32534u24102u2642607u24037u20301u28857u20301_p = [0.24986369538335723, -0.21176338277748274, 0.49405509364220884, -3.0560952379918027, 0.009688018915305796, -2.977637738537899]
+  global u32534u24102u2642607u24037u20301u28857u20301_q
+  u32534u24102u2642607u24037u20301u28857u20301_q = [-0.20540073180495252,-1.083456406006666,-1.9384819026296425,-1.6504943093557287,1.494572842692223,1.2003313391937236]
+  global u39118u24178u26426u28857u203011_2_p
+  u39118u24178u26426u28857u203011_2_p = [0.8207866959960988, 0.19960803896156248, 0.201751011370356, 3.1413347557770988, -1.1687955812939951E-4, 3.0830593207762047]
+  global u39118u24178u26426u28857u203011_2_q
+  u39118u24178u26426u28857u203011_2_q = [0.41589050473981615,-2.5586788275070487,-0.8390162764638212,-1.3146800329071902,1.5710791349806472,2.045220181377321]
+  global u39118u24178u26426u28857u203012_1_p
+  u39118u24178u26426u28857u203012_1_p = [0.35664775005365984, 0.15919341357339253, 0.20940464657344, -3.131236919321551, 0.020734240181426798, 3.1353239053862256]
+  global u39118u24178u26426u28857u203012_1_q
+  u39118u24178u26426u28857u203012_1_q = [0.8172666494811257,-1.5590315817838192,-2.397057443316853,-0.7498047591810933,1.5485487658557513,2.394366834056372]
+  global u32534u24102u2642603u24037u20301u28857u20301_p
+  u32534u24102u2642603u24037u20301u28857u20301_p = [0.24986369538335723, -0.21176338277748274, 0.49405509364220884, -3.0560952379918027, 0.009688018915305796, -2.977637738537899]
+  global u32534u24102u2642603u24037u20301u28857u20301_q
+  u32534u24102u2642603u24037u20301u28857u20301_q = [-0.20540073180495252,-1.083456406006666,-1.9384819026296425,-1.6504943093557287,1.494572842692223,1.2003313391937236]
+  global u39118u24178u26426u28857u203011_3_p
+  u39118u24178u26426u28857u203011_3_p = [0.8112728242493381, -0.2671374657482544, 0.20172005287595646, 3.141354066689516, -2.6421032760723953E-4, 3.083227141978905]
+  global u39118u24178u26426u28857u203011_3_q
+  u39118u24178u26426u28857u203011_3_q = [-0.14273656015922634,-2.588744287503955,-0.7803814218284424,-1.3435466475032538,1.5710117997471598,1.4864252792351398]
+  global u39118u24178u26426u28857u203012_2_p
+  u39118u24178u26426u28857u203012_2_p = [0.8209402353580887, 0.1738103978736202, 0.21626741570364333, -3.131393903307597, 0.02108829734817135, -3.135286317742841]
+  global u39118u24178u26426u28857u203012_2_q
+  u39118u24178u26426u28857u203012_2_q = [0.38921022622082224,-2.5261296990756152,-0.867658684732936,-1.3028492323834477,1.5534575043769854,1.9536711979278039]
+  global u32534u24102u2642609u24037u20301u28857u20301_p
+  u32534u24102u2642609u24037u20301u28857u20301_p = [0.24986369538335723, -0.21176338277748274, 0.49405509364220884, -3.0560952379918027, 0.009688018915305796, -2.977637738537899]
+  global u32534u24102u2642609u24037u20301u28857u20301_q
+  u32534u24102u2642609u24037u20301u28857u20301_q = [-0.20540073180495252,-1.083456406006666,-1.9384819026296425,-1.6504943093557287,1.494572842692223,1.2003313391937236]
+  global AGVu28857u203013_p
+  AGVu28857u203013_p = [-0.07432045356695934, 0.24845574760367367, 0.18033824022221004, 3.136195831464701, -0.009419717462795232, -0.894219626285296]
+  global AGVu28857u203013_q
+  AGVu28857u203013_q = [2.470357594441468,-1.210430010602297,-2.746431102401869,-0.763520946242484,1.5781426009734794,1.7937769524885394]
+  global AGVu28857u203012_p
+  AGVu28857u203012_p = [0.0685512669146849, 0.23759035338562906, 0.17689291120653874, -3.141511939658863, 0.00469821354251414, -1.081641397069429]
+  global AGVu28857u203012_q
+  AGVu28857u203012_q = [1.9365311533659606,-1.1589986914771542,-2.7844427750651985,-0.7642751008575432,1.5712946077278072,1.447377577335776]
+  global AGVu28857u203011_p
+  AGVu28857u203011_p = [0.23821113745854178, 0.22950100621191205, 0.16644491743740553, -3.136647492458816, 0.04573209480305144, -1.128966069459085]
+  global AGVu28857u203011_q
+  AGVu28857u203011_q = [1.2247866056131076,-1.5417315464812515,-2.605217117440075,-0.5296656803406203,1.5997168097828536,0.7835868456166363]
+  global home_p
+  home_p = [0.1939770570136625, -0.14903599998030057, 0.4537767086626352, -2.9670597288005673, 2.0198744658589317E-10, -1.5707963267592808]
+  global home_q
+  home_q = [0.0,-0.7853981636025518,-2.1816615649929116,-1.570796327,1.570796327,0.0]
+  global u32534u24102u2642604u24037u20301u28857u20301_p
+  u32534u24102u2642604u24037u20301u28857u20301_p = [0.24986369538335723, -0.21176338277748274, 0.49405509364220884, -3.0560952379918027, 0.009688018915305796, -2.977637738537899]
+  global u32534u24102u2642604u24037u20301u28857u20301_q
+  u32534u24102u2642604u24037u20301u28857u20301_q = [-0.20540073180495252,-1.083456406006666,-1.9384819026296425,-1.6504943093557287,1.494572842692223,1.2003313391937236]
+  global u36335u28857_2_p
+  u36335u28857_2_p = [0.3533437476727858, -0.08048109162996238, 0.4207493070713513, -3.141576405630909, 2.0703349869325745E-4, -3.059173217255052]
+  global u36335u28857_2_q
+  u36335u28857_2_q = [0.19989248710986707,-1.2014509406901772,-2.051512492275352,-1.4592218451113192,1.5707559258599075,1.6882693751370765]
+  global u36335u28857_3_p
+  u36335u28857_3_p = [0.1569233647908992, 0.23545497917281527, 0.4666342939661898, 3.1405914205588785, 0.0012712017819039348, -1.5540467587503692]
+  global u36335u28857_3_q
+  u36335u28857_3_q = [1.5372329961896543,-0.9651192963666683,-2.049195826900644,-1.6968546176118282,1.5718602236891015,1.5204834403330847]
+  global u36335u28857_4_p
+  u36335u28857_4_p = [0.3942584122378454, 0.12044173450110637, 0.46651883443404846, 3.14158748293404, -7.442490040082025E-5, -2.9781234091674564]
+  global u36335u28857_4_q
+  u36335u28857_4_q = [0.6663759038444775,-1.3287626126770777,-1.848688168712063,-1.5350009168780794,1.5708367281400926,2.0737029851425066]
+  global u32534u24102u2642605u24037u20301u28857u20301_p
+  u32534u24102u2642605u24037u20301u28857u20301_p = [0.24986369538335723, -0.21176338277748274, 0.49405509364220884, -3.0560952379918027, 0.009688018915305796, -2.977637738537899]
+  global u32534u24102u2642605u24037u20301u28857u20301_q
+  u32534u24102u2642605u24037u20301u28857u20301_q = [-0.20540073180495252,-1.083456406006666,-1.9384819026296425,-1.6504943093557287,1.494572842692223,1.2003313391937236]
+  global AGVu28857u203016_p
+  AGVu28857u203016_p = [-0.15326857478573894, 0.33018522344240114, 0.2892409742755064, 3.11295827834934, 0.04451619657872539, -1.4488328126273504]
+  global AGVu28857u203016_q
+  AGVu28857u203016_q = [2.4297128788804327,-1.3152399170262952,-2.3489528858392372,-0.9959891063345065,1.5621033483567721,2.306884898709496]
+  global AGVu28857u203015_p
+  AGVu28857u203015_p = [0.01764878256465773, 0.33219031642884145, 0.28789021952629124, 3.1132024768882625, 0.0438792095002683, -1.4483295853839695]
+  global AGVu28857u203015_q
+  AGVu28857u203015_q = [1.9774373077095775,-1.2179125688623966,-2.41314989743487,-1.0312525681118765,1.5857514823575596,1.8547220723180173]
+  global AGVu28857u203014_p
+  AGVu28857u203014_p = [0.18912697891319133, 0.33462697030043237, 0.28645431938716776, 3.113011490438569, 0.043586998683033645, -1.4555426544446604]
+  global AGVu28857u203014_q
+  AGVu28857u203014_q = [1.4442148803731383,-1.3878658078014312,-2.2998979015412284,-0.989147846612183,1.6089821379107248,1.3290157039115618]
+  global u32534u24102u2642601u24037u20301u28857u20301_p
+  u32534u24102u2642601u24037u20301u28857u20301_p = [0.41209382375966747, 0.06542895465186938, 0.1602256886566129, -3.1415892959614697, -5.55313675202102E-6, 3.1204457174344973]
+  global u32534u24102u2642601u24037u20301u28857u20301_q
+  u32534u24102u2642601u24037u20301u28857u20301_q = [0.5227062776853472,-1.7529380222856066,-2.3741391965796503,-0.5853182508179857,1.570796327,2.1146495406262162]
+  # Initial Variables value.
+  global u35843u24230u32473u30340u26426u21488u21495
+  u35843u24230u32473u30340u26426u21488u21495 = modbus_get_signal_status("MODBUS_机台号")
+  global u35843u24230u32473u30340agvu19978u25235u21462u28857u20301
+  global u35843u24230u32473u30340u25235u21462u28857u20301
+  global u35843u24230u32473u30340u25235u21462u27425u25968
+  global u39118u24178u26426u28857u20301
+  global u39118u24178u26426u21462u26009u27425u25968
+  global u35843u24230u32473u30340u20219u21153u31867u22411
+  global u30456u26426u25293u29031u26631u24535u20301
+  global u39118u24178u26426u25235u21462u28857u20301u35745u25968
+  global u39118u24178u26426u21462u26009u35745u25968
+  # Timer Node Preamble Script.
+  # SubTask Node Preamble Script.
+  # 点位管理
+  def u28857u20301u31649u29702():
+    $ LINE: (69, "点位管理")
+    global u35843u24230u32473u30340u26426u21488u21495
+    global u35843u24230u32473u30340agvu19978u25235u21462u28857u20301
+    global u35843u24230u32473u30340u25235u21462u28857u20301
+    global u35843u24230u32473u30340u25235u21462u27425u25968
+    global u39118u24178u26426u28857u20301
+    global u39118u24178u26426u21462u26009u27425u25968
+    global u35843u24230u32473u30340u20219u21153u31867u22411
+    global u30456u26426u25293u29031u26631u24535u20301
+    global u39118u24178u26426u25235u21462u28857u20301u35745u25968
+    global u39118u24178u26426u21462u26009u35745u25968
+    global u28024u278731u22352u26631u31995
+    global alarm_status
+    global cnc_01_cam_far
+    global cnc_01_cam_far_template
+    global cnc_01_cam_near
+    global cnc_01_cam_near_template
+    global cnc_cam_far
+    global cnc_cam_far_template
+    global cnc_cam_near
+    global cnc_cam_near_template
+    global cnc_pick
+    global cnc_pick_new
+    global cnc_put
+    global cnc_put_new
+    global Recv_01_cam_table_far
+    global Recv_01_cam_table_near
+    global Recv_Cam
+    global Recv_Cam_table
+    global Recv_cam_table_far
+    global Recv_cam_table_near
+    global rx
+    global ry
+    global rz
+    global Send_Cam
+    global station_number
+    global suffix
+    global x
+    global y
+    global z
+    global current_cam_pose
+    global Conversion_method
+    global cnc_01_pick_new
+    global cnc_01_put_new
+    global config_pose_var
+    global config_pose_var_1
+    global config_pose_var_2
+    global config_pose_var_3
+    global config_pose_var_4
+    global config_pose_var_5
+    global config_pose_var_6
+    global config_pose_var_7
+    global cnc_02_cam_far
+    global cnc_02_cam_far_template
+    global cnc_02_cam_near
+    global cnc_02_cam_near_template
+    global cnc_02_pick
+    global cnc_02_put
+    global Recv_02_cam_table_far
+    global Recv_02_cam_table_near
+    global cnc_02_pick_new
+    global cnc_02_put_new
+    global u26469u26009u23618u25968
+    global u24490u29615u27425u25968
+    global u24403u21069u23618u25968
+    global config_pose_var_8
+    global config_pose_var_9
+    global config_pose_var_10
+    global cnc_03_cam_far
+    global cnc_03_cam_far_template
+    global cnc_03_cam_near
+    global cnc_03_cam_near_template
+    global cnc_03_pick
+    global cnc_03_put
+    global Recv_03_cam_table_far
+    global Recv_03_cam_table_near
+    global cnc_03_pick_new
+    global cnc_03_put_new
+    global cnc_04_cam_far
+    global cnc_04_cam_far_template
+    global cnc_04_cam_near
+    global cnc_04_cam_near_template
+    global cnc_04_pick
+    global cnc_04_put
+    global Recv_04_cam_table_far
+    global Recv_04_cam_table_near
+    global cnc_04_pick_new
+    global cnc_04_put_new
+    global cnc_05_cam_far
+    global cnc_05_cam_far_template
+    global cnc_05_cam_near
+    global cnc_05_cam_near_template
+    global cnc_05_pick
+    global cnc_05_put
+    global Recv_05_cam_table_far
+    global Recv_05_cam_table_near
+    global cnc_05_pick_new
+    global cnc_05_put_new
+    global cnc_02_pick_2
+    global cnc_02_put_2
+    global cnc_03_pksoak2_2Pickdrop
+    global cnc_03_pksoak2_2punce
+    global config_pose_var_11
+    global config_pose_var_12
+    global cnc_02_pksoak1_2Pickdrop
+    global cnc_02_pksoak1_2safe
+    global u31532u19968u27425u25235u21462u26479u21495u35760u24518
+    global u31532u20108u27425u25235u21462u26479u21495u35760u24518
+    global u31532u19977u27425u25235u21462u26479u21495u35760u24518
+    global u31532u22235u27425u25235u21462u26479u21495u35760u24518
+    global u31532u20116u27425u25235u21462u26479u21495u35760u24518
+    global u31532u20845u27425u25235u21462u26479u21495u35760u24518
+    global u24403u21069u20572u36710u20301_u35843u24230
+    global u25235u25918AGVu32622u21488u39034u24207_u35843u24230
+    global no_row
+    global no_col
+    global curr_no_up
+    global pick_dry_x
+    global pick_dry_xu19978u26041
+    $ LINE: (70, "'AGV上点位'")
+    # 'AGV上点位'
+    $ LINE: (71, "If")
+    if ( False ):
+      $ LINE: (72, "MoveJ")
+      $ LINE: (73, "AGV点位1", "after")
+      movej(get_inverse_kin(AGVu28857u203011_p, qnear=AGVu28857u203011_q), a=1.3962634015954636, v=1.0471975511965976)
+      $ LINE: (74, "AGV点位2", "after")
+      movej(get_inverse_kin(AGVu28857u203012_p, qnear=AGVu28857u203012_q), a=1.3962634015954636, v=1.0471975511965976)
+      $ LINE: (75, "AGV点位3", "after")
+      movej(get_inverse_kin(AGVu28857u203013_p, qnear=AGVu28857u203013_q), a=1.3962634015954636, v=1.0471975511965976)
+      $ LINE: (76, "AGV点位4", "after")
+      movej(get_inverse_kin(AGVu28857u203014_p, qnear=AGVu28857u203014_q), a=1.3962634015954636, v=1.0471975511965976)
+      $ LINE: (77, "AGV点位5", "after")
+      movej(get_inverse_kin(AGVu28857u203015_p, qnear=AGVu28857u203015_q), a=1.3962634015954636, v=1.0471975511965976)
+      $ LINE: (78, "AGV点位6", "after")
+      movej(get_inverse_kin(AGVu28857u203016_p, qnear=AGVu28857u203016_q), a=1.3962634015954636, v=1.0471975511965976)
+    end
+    $ LINE: (79, "'风干机点位'")
+    # '风干机点位'
+    $ LINE: (80, "If")
+    if ( False ):
+      $ LINE: (81, "MoveJ")
+      $ LINE: (82, "'4X4'")
+      # '4X4'
+      $ LINE: (83, "风干机点位1_1", "after")
+      movej(get_inverse_kin(u39118u24178u26426u28857u203011_1_p, qnear=u39118u24178u26426u28857u203011_1_q), a=1.3962634015954636, v=1.0471975511965976)
+      $ LINE: (84, "风干机点位1_2", "after")
+      movej(get_inverse_kin(u39118u24178u26426u28857u203011_2_p, qnear=u39118u24178u26426u28857u203011_2_q), a=1.3962634015954636, v=1.0471975511965976)
+      $ LINE: (85, "风干机点位1_3", "after")
+      movej(get_inverse_kin(u39118u24178u26426u28857u203011_3_p, qnear=u39118u24178u26426u28857u203011_3_q), a=1.3962634015954636, v=1.0471975511965976)
+      $ LINE: (86, "风干机点位1_4", "after")
+      movej(get_inverse_kin(u39118u24178u26426u28857u203011_4_p, qnear=u39118u24178u26426u28857u203011_4_q), a=1.3962634015954636, v=1.0471975511965976)
+      $ LINE: (87, "'4X3'")
+      # '4X3'
+      $ LINE: (88, "风干机点位2_1", "after")
+      movej(get_inverse_kin(u39118u24178u26426u28857u203012_1_p, qnear=u39118u24178u26426u28857u203012_1_q), a=1.3962634015954636, v=1.0471975511965976)
+      $ LINE: (89, "风干机点位2_2", "after")
+      movej(get_inverse_kin(u39118u24178u26426u28857u203012_2_p, qnear=u39118u24178u26426u28857u203012_2_q), a=1.3962634015954636, v=1.0471975511965976)
+      $ LINE: (90, "风干机点位2_3", "after")
+      movej(get_inverse_kin(u39118u24178u26426u28857u203012_3_p, qnear=u39118u24178u26426u28857u203012_3_q), a=1.3962634015954636, v=1.0471975511965976)
+      $ LINE: (91, "风干机点位2_4", "after")
+      movej(get_inverse_kin(u39118u24178u26426u28857u203012_4_p, qnear=u39118u24178u26426u28857u203012_4_q), a=1.3962634015954636, v=1.0471975511965976)
+    end
+    $ LINE: (92, "'编带机点位'")
+    # '编带机点位'
+    $ LINE: (93, "If")
+    if ( False ):
+      $ LINE: (94, "MoveJ")
+      $ LINE: (95, "编带机01工位点位", "after")
+      movej(get_inverse_kin(u32534u24102u2642601u24037u20301u28857u20301_p, qnear=u32534u24102u2642601u24037u20301u28857u20301_q), a=1.3962634015954636, v=1.0471975511965976)
+      $ LINE: (96, "编带机02工位点位", "after")
+      movej(get_inverse_kin(u32534u24102u2642602u24037u20301u28857u20301_p, qnear=u32534u24102u2642602u24037u20301u28857u20301_q), a=1.3962634015954636, v=1.0471975511965976)
+      $ LINE: (97, "编带机03工位点位", "after")
+      movej(get_inverse_kin(u32534u24102u2642603u24037u20301u28857u20301_p, qnear=u32534u24102u2642603u24037u20301u28857u20301_q), a=1.3962634015954636, v=1.0471975511965976)
+      $ LINE: (98, "编带机04工位点位", "after")
+      movej(get_inverse_kin(u32534u24102u2642604u24037u20301u28857u20301_p, qnear=u32534u24102u2642604u24037u20301u28857u20301_q), a=1.3962634015954636, v=1.0471975511965976)
+      $ LINE: (99, "编带机05工位点位", "after")
+      movej(get_inverse_kin(u32534u24102u2642605u24037u20301u28857u20301_p, qnear=u32534u24102u2642605u24037u20301u28857u20301_q), a=1.3962634015954636, v=1.0471975511965976)
+      $ LINE: (100, "编带机06工位点位", "after")
+      movej(get_inverse_kin(u32534u24102u2642606u24037u20301u28857u20301_p, qnear=u32534u24102u2642606u24037u20301u28857u20301_q), a=1.3962634015954636, v=1.0471975511965976)
+      $ LINE: (101, "编带机07工位点位", "after")
+      movej(get_inverse_kin(u32534u24102u2642607u24037u20301u28857u20301_p, qnear=u32534u24102u2642607u24037u20301u28857u20301_q), a=1.3962634015954636, v=1.0471975511965976)
+      $ LINE: (102, "编带机08工位点位", "after")
+      movej(get_inverse_kin(u32534u24102u2642608u24037u20301u28857u20301_p, qnear=u32534u24102u2642608u24037u20301u28857u20301_q), a=1.3962634015954636, v=1.0471975511965976)
+      $ LINE: (103, "编带机09工位点位", "after")
+      movej(get_inverse_kin(u32534u24102u2642609u24037u20301u28857u20301_p, qnear=u32534u24102u2642609u24037u20301u28857u20301_q), a=1.3962634015954636, v=1.0471975511965976)
+      $ LINE: (104, "编带机10工位点位", "after")
+      movej(get_inverse_kin(u32534u24102u2642610u24037u20301u28857u20301_p, qnear=u32534u24102u2642610u24037u20301u28857u20301_q), a=1.3962634015954636, v=1.0471975511965976)
+    end
+    $ LINE: (106, "开关 Exp: 调度给的机台号")
+    switch_1 = u35843u24230u32473u30340u26426u21488u21495
+    if (1 == switch_1):
+      $ LINE: (107, "情况 1")
+      $ LINE: (108, "赋值")
+      no_col = 4
+      $ LINE: (109, "赋值")
+      no_row = 4
+      $ LINE: (110, "赋值")
+      u39118u24178u26426u25235u21462u28857u20301u35745u25968 = (u35843u24230u32473u30340u25235u21462u28857u20301-1)
+      $ LINE: (111, "赋值")
+      config_pose_var = pallet(u39118u24178u26426u28857u203011_1_p,u39118u24178u26426u28857u203011_2_p,u39118u24178u26426u28857u203011_3_p,u39118u24178u26426u28857u203011_4_p,u39118u24178u26426u25235u21462u28857u20301u35745u25968)
+    elif (2 == switch_1):
+      $ LINE: (112, "情况 2")
+      $ LINE: (113, "赋值")
+      no_col = 3
+      $ LINE: (114, "赋值")
+      no_row = 4
+      $ LINE: (115, "赋值")
+      u39118u24178u26426u25235u21462u28857u20301u35745u25968 = (u35843u24230u32473u30340u25235u21462u28857u20301-1)
+      $ LINE: (116, "赋值")
+      config_pose_var = pallet(u39118u24178u26426u28857u203012_1_p,u39118u24178u26426u28857u203012_2_p,u39118u24178u26426u28857u203012_3_p,u39118u24178u26426u28857u203012_4_p,u39118u24178u26426u25235u21462u28857u20301u35745u25968)
+    elif (3 == switch_1):
+      $ LINE: (117, "情况 3")
+      $ LINE: (118, "赋值")
+      config_pose_var = u32534u24102u2642601u24037u20301u28857u20301_p
+    elif (4 == switch_1):
+      $ LINE: (119, "情况 4")
+      $ LINE: (120, "赋值")
+      config_pose_var = u32534u24102u2642602u24037u20301u28857u20301_p
+    elif (5 == switch_1):
+      $ LINE: (121, "情况 5")
+      $ LINE: (122, "赋值")
+      config_pose_var = u32534u24102u2642603u24037u20301u28857u20301_p
+    elif (6 == switch_1):
+      $ LINE: (123, "情况 6")
+      $ LINE: (124, "赋值")
+      config_pose_var = u32534u24102u2642604u24037u20301u28857u20301_p
+    elif (7 == switch_1):
+      $ LINE: (125, "情况 7")
+      $ LINE: (126, "赋值")
+      config_pose_var = u32534u24102u2642605u24037u20301u28857u20301_p
+    elif (8 == switch_1):
+      $ LINE: (127, "情况 8")
+      $ LINE: (128, "赋值")
+      config_pose_var = u32534u24102u2642606u24037u20301u28857u20301_p
+    elif (9 == switch_1):
+      $ LINE: (129, "情况 9")
+      $ LINE: (130, "赋值")
+      config_pose_var = u32534u24102u2642607u24037u20301u28857u20301_p
+    elif (10 == switch_1):
+      $ LINE: (131, "情况 10")
+      $ LINE: (132, "赋值")
+      config_pose_var = u32534u24102u2642608u24037u20301u28857u20301_p
+    end
+  end
+  # AGV放料
+  def AGVu25918u26009():
+    $ LINE: (133, "AGV放料")
+    global u35843u24230u32473u30340u26426u21488u21495
+    global u35843u24230u32473u30340agvu19978u25235u21462u28857u20301
+    global u35843u24230u32473u30340u25235u21462u28857u20301
+    global u35843u24230u32473u30340u25235u21462u27425u25968
+    global u39118u24178u26426u28857u20301
+    global u39118u24178u26426u21462u26009u27425u25968
+    global u35843u24230u32473u30340u20219u21153u31867u22411
+    global u30456u26426u25293u29031u26631u24535u20301
+    global u39118u24178u26426u25235u21462u28857u20301u35745u25968
+    global u39118u24178u26426u21462u26009u35745u25968
+    global u28024u278731u22352u26631u31995
+    global alarm_status
+    global cnc_01_cam_far
+    global cnc_01_cam_far_template
+    global cnc_01_cam_near
+    global cnc_01_cam_near_template
+    global cnc_cam_far
+    global cnc_cam_far_template
+    global cnc_cam_near
+    global cnc_cam_near_template
+    global cnc_pick
+    global cnc_pick_new
+    global cnc_put
+    global cnc_put_new
+    global Recv_01_cam_table_far
+    global Recv_01_cam_table_near
+    global Recv_Cam
+    global Recv_Cam_table
+    global Recv_cam_table_far
+    global Recv_cam_table_near
+    global rx
+    global ry
+    global rz
+    global Send_Cam
+    global station_number
+    global suffix
+    global x
+    global y
+    global z
+    global current_cam_pose
+    global Conversion_method
+    global cnc_01_pick_new
+    global cnc_01_put_new
+    global config_pose_var
+    global config_pose_var_1
+    global config_pose_var_2
+    global config_pose_var_3
+    global config_pose_var_4
+    global config_pose_var_5
+    global config_pose_var_6
+    global config_pose_var_7
+    global cnc_02_cam_far
+    global cnc_02_cam_far_template
+    global cnc_02_cam_near
+    global cnc_02_cam_near_template
+    global cnc_02_pick
+    global cnc_02_put
+    global Recv_02_cam_table_far
+    global Recv_02_cam_table_near
+    global cnc_02_pick_new
+    global cnc_02_put_new
+    global u26469u26009u23618u25968
+    global u24490u29615u27425u25968
+    global u24403u21069u23618u25968
+    global config_pose_var_8
+    global config_pose_var_9
+    global config_pose_var_10
+    global cnc_03_cam_far
+    global cnc_03_cam_far_template
+    global cnc_03_cam_near
+    global cnc_03_cam_near_template
+    global cnc_03_pick
+    global cnc_03_put
+    global Recv_03_cam_table_far
+    global Recv_03_cam_table_near
+    global cnc_03_pick_new
+    global cnc_03_put_new
+    global cnc_04_cam_far
+    global cnc_04_cam_far_template
+    global cnc_04_cam_near
+    global cnc_04_cam_near_template
+    global cnc_04_pick
+    global cnc_04_put
+    global Recv_04_cam_table_far
+    global Recv_04_cam_table_near
+    global cnc_04_pick_new
+    global cnc_04_put_new
+    global cnc_05_cam_far
+    global cnc_05_cam_far_template
+    global cnc_05_cam_near
+    global cnc_05_cam_near_template
+    global cnc_05_pick
+    global cnc_05_put
+    global Recv_05_cam_table_far
+    global Recv_05_cam_table_near
+    global cnc_05_pick_new
+    global cnc_05_put_new
+    global cnc_02_pick_2
+    global cnc_02_put_2
+    global cnc_03_pksoak2_2Pickdrop
+    global cnc_03_pksoak2_2punce
+    global config_pose_var_11
+    global config_pose_var_12
+    global cnc_02_pksoak1_2Pickdrop
+    global cnc_02_pksoak1_2safe
+    global u31532u19968u27425u25235u21462u26479u21495u35760u24518
+    global u31532u20108u27425u25235u21462u26479u21495u35760u24518
+    global u31532u19977u27425u25235u21462u26479u21495u35760u24518
+    global u31532u22235u27425u25235u21462u26479u21495u35760u24518
+    global u31532u20116u27425u25235u21462u26479u21495u35760u24518
+    global u31532u20845u27425u25235u21462u26479u21495u35760u24518
+    global u24403u21069u20572u36710u20301_u35843u24230
+    global u25235u25918AGVu32622u21488u39034u24207_u35843u24230
+    global no_row
+    global no_col
+    global curr_no_up
+    global pick_dry_x
+    global pick_dry_xu19978u26041
+    $ LINE: (134, "开关 Exp: MODBUS_抓放顺序")
+    switch_1 = modbus_get_signal_status("MODBUS_抓放顺序")
+    if (1 == switch_1):
+      $ LINE: (135, "情况 1")
+      $ LINE: (136, "赋值")
+      config_pose_var = AGVu28857u203011_p
+    elif (2 == switch_1):
+      $ LINE: (137, "情况 2")
+      $ LINE: (138, "赋值")
+      config_pose_var = AGVu28857u203012_p
+    elif (3 == switch_1):
+      $ LINE: (139, "情况 3")
+      $ LINE: (140, "赋值")
+      config_pose_var = AGVu28857u203013_p
+    elif (4 == switch_1):
+      $ LINE: (141, "情况 4")
+      $ LINE: (142, "赋值")
+      config_pose_var = AGVu28857u203014_p
+    elif (5 == switch_1):
+      $ LINE: (143, "情况 5")
+      $ LINE: (144, "赋值")
+      config_pose_var = AGVu28857u203015_p
+    elif (6 == switch_1):
+      $ LINE: (145, "情况 6")
+      $ LINE: (146, "赋值")
+      config_pose_var = AGVu28857u203016_p
+    else:
+      $ LINE: (147, "默认情况")
+      $ LINE: (148, "弹出窗口: 异常")
+      popup("异常", "消息", False, False, blocking=True)
+    end
+    # Begin: ELITECO Plugin Task Node
+    #   Source: ELITECO: Plugin Offset, 1.2.14.0, ELITE ROBOTS
+    #   Type: 偏移 位姿: config_pose_var_1(偏移自 'config_pose_var')
+    $ LINE: (149, "偏移 位姿: config_pose_var_1(偏移自 'config_pose_var')")
+    config_pose_var_1 = pose_add([0.0, 0.0, 0.05, 0.0, 0.0, 0.0], config_pose_var)
+    # End: ELITECO Plugin Task Node
+    $ LINE: (150, "MoveJ")
+    $ LINE: (151, "home", "after")
+    movej(get_inverse_kin(home_p, qnear=home_q), a=1.3962634015954636, v=1.0471975511965976)
+    $ LINE: (152, "If")
+    if ((4 <= modbus_get_signal_status("MODBUS_抓放顺序") <= 6)):
+      $ LINE: (153, "MoveJ")
+      $ LINE: (154, "路点_3", "after")
+      movej(get_inverse_kin(u36335u28857_3_p, qnear=u36335u28857_3_q), a=1.3962634015954636, v=1.0471975511965976)
+    else:
+      $ LINE: (155, "ElseIf")
+      if (modbus_get_signal_status("MODBUS_抓放顺序")==1):
+        $ LINE: (156, "MoveJ")
+        $ LINE: (157, "路点_7", "after")
+        movej(get_inverse_kin(u36335u28857_7_p, qnear=u36335u28857_7_q), a=1.3962634015954636, v=1.0471975511965976)
+      else:
+        $ LINE: (158, "ElseIf")
+        if (modbus_get_signal_status("MODBUS_抓放顺序")==2):
+          $ LINE: (159, "MoveJ")
+          $ LINE: (160, "路点_8", "after")
+          movej(get_inverse_kin(u36335u28857_8_p, qnear=u36335u28857_8_q), a=1.3962634015954636, v=1.0471975511965976)
+          $ LINE: (161, "路点_9", "after")
+          movej(get_inverse_kin(u36335u28857_9_p, qnear=u36335u28857_9_q), a=1.3962634015954636, v=1.0471975511965976)
+          $ LINE: (162, "MoveL")
+          $ LINE: (163, "路点_5", "after")
+          movel(u36335u28857_5_p, a=1.2, v=0.25)
+        else:
+          $ LINE: (164, "ElseIf")
+          if (modbus_get_signal_status("MODBUS_抓放顺序")==3):
+            $ LINE: (165, "MoveJ")
+            $ LINE: (166, "路点_10", "after")
+            movej(get_inverse_kin(u36335u28857_10_p, qnear=u36335u28857_10_q), a=1.3962634015954636, v=1.0471975511965976)
+          end
+        end
+      end
+    end
+    $ LINE: (167, "MoveL")
+    $ LINE: (168, "config_pose_var_1", "after")
+    movel(config_pose_var_1, a=1.2, v=0.25)
+    $ LINE: (169, "config_pose_var", "after")
+    movel(config_pose_var, a=1.2, v=0.25)
+    $ LINE: (170, "脚本")
+    OPEN_CMD = bytes.fromhex("0106006C00018817")  # 打开指令（字节流）
+    CLOSE_CMD = bytes.fromhex("0106006C0002C816") # 关闭指令（字节流）
+    ONPOSE = bytes.fromhex("010300A2000125E8")    # 到位指令（字节流）
+    
+    # ==================== RS485辅助函数 ====================
+    def send_hex_command(cmd_bytes):
+        ret = serial_write(cmd_bytes, port="/dev/ttyS2")
+        if not ret:
+            textmsg("发送失败")
+    
+    # ==================== 主程序 ====================
+    send_hex_command(OPEN_CMD)
+    recv_data = serial_read(512, is_number=False, timeout=1.0)
+    if recv_data:
+        textmsg("接收数据: " + recv_data.hex())
+        # 检查到位信号
+        if recv_data == ONPOSE:
+            textmsg("设备已打开到位")
+    $ LINE: (171, "config_pose_var_1", "after")
+    movel(config_pose_var_1, a=1.2, v=0.25)
+    $ LINE: (172, "If")
+    if ((4 <= modbus_get_signal_status("MODBUS_抓放顺序") <= 6)):
+      $ LINE: (173, "MoveJ")
+      $ LINE: (174, "路点_3", "after")
+      movej(get_inverse_kin(u36335u28857_3_p, qnear=u36335u28857_3_q), a=1.3962634015954636, v=1.0471975511965976)
+    else:
+      $ LINE: (175, "ElseIf")
+      if (modbus_get_signal_status("MODBUS_抓放顺序")==1):
+        $ LINE: (176, "MoveJ")
+        $ LINE: (177, "路点_7", "after")
+        movej(get_inverse_kin(u36335u28857_7_p, qnear=u36335u28857_7_q), a=1.3962634015954636, v=1.0471975511965976)
+      else:
+        $ LINE: (178, "ElseIf")
+        if (modbus_get_signal_status("MODBUS_抓放顺序")==2):
+          $ LINE: (179, "MoveL")
+          $ LINE: (180, "路点_5", "after")
+          movel(u36335u28857_5_p, a=1.2, v=0.25)
+          $ LINE: (181, "MoveJ")
+          $ LINE: (182, "路点_9", "after")
+          movej(get_inverse_kin(u36335u28857_9_p, qnear=u36335u28857_9_q), a=1.3962634015954636, v=1.0471975511965976)
+          $ LINE: (183, "路点_8", "after")
+          movej(get_inverse_kin(u36335u28857_8_p, qnear=u36335u28857_8_q), a=1.3962634015954636, v=1.0471975511965976)
+        else:
+          $ LINE: (184, "ElseIf")
+          if (modbus_get_signal_status("MODBUS_抓放顺序")==3):
+            $ LINE: (185, "MoveJ")
+            $ LINE: (186, "路点_10", "after")
+            movej(get_inverse_kin(u36335u28857_10_p, qnear=u36335u28857_10_q), a=1.3962634015954636, v=1.0471975511965976)
+          end
+        end
+      end
+    end
+    $ LINE: (187, "MoveJ")
+    $ LINE: (188, "home", "after")
+    movej(get_inverse_kin(home_p, qnear=home_q), a=1.3962634015954636, v=1.0471975511965976)
+    $ LINE: (189, "开关 Exp: MODBUS_抓放顺序")
+    switch_1 = modbus_get_signal_status("MODBUS_抓放顺序")
+    if (1 == switch_1):
+      $ LINE: (190, "情况 1")
+      $ LINE: (191, "设置")
+      modbus_set_output_register("MODBUS_rack1_finish", 1)
+    elif (2 == switch_1):
+      $ LINE: (192, "情况 2")
+      $ LINE: (193, "设置")
+      modbus_set_output_register("MODBUS_rack2_finish", 1)
+    elif (3 == switch_1):
+      $ LINE: (194, "情况 3")
+      $ LINE: (195, "设置")
+      modbus_set_output_register("MODBUS_rack3_finish", 1)
+    elif (4 == switch_1):
+      $ LINE: (196, "情况 4")
+      $ LINE: (197, "设置")
+      modbus_set_output_register("MODBUS_rack4_finish", 1)
+    elif (5 == switch_1):
+      $ LINE: (198, "情况 5")
+      $ LINE: (199, "设置")
+      modbus_set_output_register("MODBUS_rack5_finish", 1)
+    elif (6 == switch_1):
+      $ LINE: (200, "情况 6")
+      $ LINE: (201, "设置")
+      modbus_set_output_register("MODBUS_rack6_finish", 1)
+    end
+  end
+  # AGV取料
+  def AGVu21462u26009():
+    $ LINE: (202, "AGV取料")
+    global u35843u24230u32473u30340u26426u21488u21495
+    global u35843u24230u32473u30340agvu19978u25235u21462u28857u20301
+    global u35843u24230u32473u30340u25235u21462u28857u20301
+    global u35843u24230u32473u30340u25235u21462u27425u25968
+    global u39118u24178u26426u28857u20301
+    global u39118u24178u26426u21462u26009u27425u25968
+    global u35843u24230u32473u30340u20219u21153u31867u22411
+    global u30456u26426u25293u29031u26631u24535u20301
+    global u39118u24178u26426u25235u21462u28857u20301u35745u25968
+    global u39118u24178u26426u21462u26009u35745u25968
+    global u28024u278731u22352u26631u31995
+    global alarm_status
+    global cnc_01_cam_far
+    global cnc_01_cam_far_template
+    global cnc_01_cam_near
+    global cnc_01_cam_near_template
+    global cnc_cam_far
+    global cnc_cam_far_template
+    global cnc_cam_near
+    global cnc_cam_near_template
+    global cnc_pick
+    global cnc_pick_new
+    global cnc_put
+    global cnc_put_new
+    global Recv_01_cam_table_far
+    global Recv_01_cam_table_near
+    global Recv_Cam
+    global Recv_Cam_table
+    global Recv_cam_table_far
+    global Recv_cam_table_near
+    global rx
+    global ry
+    global rz
+    global Send_Cam
+    global station_number
+    global suffix
+    global x
+    global y
+    global z
+    global current_cam_pose
+    global Conversion_method
+    global cnc_01_pick_new
+    global cnc_01_put_new
+    global config_pose_var
+    global config_pose_var_1
+    global config_pose_var_2
+    global config_pose_var_3
+    global config_pose_var_4
+    global config_pose_var_5
+    global config_pose_var_6
+    global config_pose_var_7
+    global cnc_02_cam_far
+    global cnc_02_cam_far_template
+    global cnc_02_cam_near
+    global cnc_02_cam_near_template
+    global cnc_02_pick
+    global cnc_02_put
+    global Recv_02_cam_table_far
+    global Recv_02_cam_table_near
+    global cnc_02_pick_new
+    global cnc_02_put_new
+    global u26469u26009u23618u25968
+    global u24490u29615u27425u25968
+    global u24403u21069u23618u25968
+    global config_pose_var_8
+    global config_pose_var_9
+    global config_pose_var_10
+    global cnc_03_cam_far
+    global cnc_03_cam_far_template
+    global cnc_03_cam_near
+    global cnc_03_cam_near_template
+    global cnc_03_pick
+    global cnc_03_put
+    global Recv_03_cam_table_far
+    global Recv_03_cam_table_near
+    global cnc_03_pick_new
+    global cnc_03_put_new
+    global cnc_04_cam_far
+    global cnc_04_cam_far_template
+    global cnc_04_cam_near
+    global cnc_04_cam_near_template
+    global cnc_04_pick
+    global cnc_04_put
+    global Recv_04_cam_table_far
+    global Recv_04_cam_table_near
+    global cnc_04_pick_new
+    global cnc_04_put_new
+    global cnc_05_cam_far
+    global cnc_05_cam_far_template
+    global cnc_05_cam_near
+    global cnc_05_cam_near_template
+    global cnc_05_pick
+    global cnc_05_put
+    global Recv_05_cam_table_far
+    global Recv_05_cam_table_near
+    global cnc_05_pick_new
+    global cnc_05_put_new
+    global cnc_02_pick_2
+    global cnc_02_put_2
+    global cnc_03_pksoak2_2Pickdrop
+    global cnc_03_pksoak2_2punce
+    global config_pose_var_11
+    global config_pose_var_12
+    global cnc_02_pksoak1_2Pickdrop
+    global cnc_02_pksoak1_2safe
+    global u31532u19968u27425u25235u21462u26479u21495u35760u24518
+    global u31532u20108u27425u25235u21462u26479u21495u35760u24518
+    global u31532u19977u27425u25235u21462u26479u21495u35760u24518
+    global u31532u22235u27425u25235u21462u26479u21495u35760u24518
+    global u31532u20116u27425u25235u21462u26479u21495u35760u24518
+    global u31532u20845u27425u25235u21462u26479u21495u35760u24518
+    global u24403u21069u20572u36710u20301_u35843u24230
+    global u25235u25918AGVu32622u21488u39034u24207_u35843u24230
+    global no_row
+    global no_col
+    global curr_no_up
+    global pick_dry_x
+    global pick_dry_xu19978u26041
+    $ LINE: (203, "开关 Exp: MODBUS_抓放顺序")
+    switch_1 = modbus_get_signal_status("MODBUS_抓放顺序")
+    if (1 == switch_1):
+      $ LINE: (204, "情况 1")
+      $ LINE: (205, "赋值")
+      config_pose_var = AGVu28857u203011_p
+    elif (2 == switch_1):
+      $ LINE: (206, "情况 2")
+      $ LINE: (207, "赋值")
+      config_pose_var = AGVu28857u203012_p
+    elif (3 == switch_1):
+      $ LINE: (208, "情况 3")
+      $ LINE: (209, "赋值")
+      config_pose_var = AGVu28857u203013_p
+    elif (4 == switch_1):
+      $ LINE: (210, "情况 4")
+      $ LINE: (211, "赋值")
+      config_pose_var = AGVu28857u203014_p
+    elif (5 == switch_1):
+      $ LINE: (212, "情况 5")
+      $ LINE: (213, "赋值")
+      config_pose_var = AGVu28857u203015_p
+    elif (6 == switch_1):
+      $ LINE: (214, "情况 6")
+      $ LINE: (215, "赋值")
+      config_pose_var = AGVu28857u203016_p
+    end
+    # Begin: ELITECO Plugin Task Node
+    #   Source: ELITECO: Plugin Offset, 1.2.14.0, ELITE ROBOTS
+    #   Type: 偏移 位姿: config_pose_var_1(偏移自 'config_pose_var')
+    $ LINE: (216, "偏移 位姿: config_pose_var_1(偏移自 'config_pose_var')")
+    config_pose_var_1 = pose_add([0.0, 0.0, 0.05, 0.0, 0.0, 0.0], config_pose_var)
+    # End: ELITECO Plugin Task Node
+    $ LINE: (217, "MoveJ")
+    $ LINE: (218, "home", "after")
+    movej(get_inverse_kin(home_p, qnear=home_q), a=1.3962634015954636, v=1.0471975511965976)
+    $ LINE: (219, "If")
+    if ((4 <= modbus_get_signal_status("MODBUS_抓放顺序") <= 6)):
+      $ LINE: (220, "MoveJ")
+      $ LINE: (221, "路点_3", "after")
+      movej(get_inverse_kin(u36335u28857_3_p, qnear=u36335u28857_3_q), a=1.3962634015954636, v=1.0471975511965976)
+    else:
+      $ LINE: (222, "ElseIf")
+      if (modbus_get_signal_status("MODBUS_抓放顺序")==1):
+        $ LINE: (223, "MoveJ")
+        $ LINE: (224, "路点_7", "after")
+        movej(get_inverse_kin(u36335u28857_7_p, qnear=u36335u28857_7_q), a=1.3962634015954636, v=1.0471975511965976)
+      else:
+        $ LINE: (225, "ElseIf")
+        if (modbus_get_signal_status("MODBUS_抓放顺序")==2):
+          $ LINE: (226, "MoveJ")
+          $ LINE: (227, "路点_8", "after")
+          movej(get_inverse_kin(u36335u28857_8_p, qnear=u36335u28857_8_q), a=1.3962634015954636, v=1.0471975511965976)
+          $ LINE: (228, "路点_9", "after")
+          movej(get_inverse_kin(u36335u28857_9_p, qnear=u36335u28857_9_q), a=1.3962634015954636, v=1.0471975511965976)
+        else:
+          $ LINE: (229, "ElseIf")
+          if (modbus_get_signal_status("MODBUS_抓放顺序")==3):
+            $ LINE: (230, "MoveJ")
+            $ LINE: (231, "路点_10", "after")
+            movej(get_inverse_kin(u36335u28857_10_p, qnear=u36335u28857_10_q), a=1.3962634015954636, v=1.0471975511965976)
+          end
+        end
+      end
+    end
+    $ LINE: (232, "MoveL")
+    $ LINE: (233, "config_pose_var_1", "after")
+    movel(config_pose_var_1, a=1.2, v=0.25)
+    $ LINE: (234, "config_pose_var", "after")
+    movel(config_pose_var, a=1.2, v=0.25)
+    $ LINE: (235, "脚本")
+    CLOSE_CMD = bytes.fromhex("0106006C0002C816") # 关闭指令（字节流）
+    
+    # ==================== RS485辅助函数 ====================
+    def send_hex_command(cmd_bytes):
+        ret = serial_write(cmd_bytes, port="/dev/ttyS2")
+        if not ret:
+            textmsg("发送失败")
+    
+    # ==================== 主程序 ====================
+    send_hex_command(CLOSE_CMD)
+    recv_data = serial_read(512, is_number=False, timeout=1.0)
+    if recv_data:
+        textmsg("接收数据: " + recv_data.hex())
+        # 检查到位信号
+        #if recv_data == ONPOSE:
+        textmsg("设备已打开到位")
+    $ LINE: (236, "config_pose_var_1", "after")
+    movel(config_pose_var_1, a=1.2, v=0.25)
+    $ LINE: (237, "MoveJ")
+    $ LINE: (238, "路点_9", "after")
+    movej(get_inverse_kin(u36335u28857_9_p, qnear=u36335u28857_9_q), a=1.3962634015954636, v=1.0471975511965976)
+    $ LINE: (239, "MoveJ")
+    $ LINE: (240, "home", "after")
+    movej(get_inverse_kin(home_p, qnear=home_q), a=1.3962634015954636, v=1.0471975511965976)
+  end
+  # 风干机取料
+  def u39118u24178u26426u21462u26009():
+    $ LINE: (241, "风干机取料")
+    global u35843u24230u32473u30340u26426u21488u21495
+    global u35843u24230u32473u30340agvu19978u25235u21462u28857u20301
+    global u35843u24230u32473u30340u25235u21462u28857u20301
+    global u35843u24230u32473u30340u25235u21462u27425u25968
+    global u39118u24178u26426u28857u20301
+    global u39118u24178u26426u21462u26009u27425u25968
+    global u35843u24230u32473u30340u20219u21153u31867u22411
+    global u30456u26426u25293u29031u26631u24535u20301
+    global u39118u24178u26426u25235u21462u28857u20301u35745u25968
+    global u39118u24178u26426u21462u26009u35745u25968
+    global u28024u278731u22352u26631u31995
+    global alarm_status
+    global cnc_01_cam_far
+    global cnc_01_cam_far_template
+    global cnc_01_cam_near
+    global cnc_01_cam_near_template
+    global cnc_cam_far
+    global cnc_cam_far_template
+    global cnc_cam_near
+    global cnc_cam_near_template
+    global cnc_pick
+    global cnc_pick_new
+    global cnc_put
+    global cnc_put_new
+    global Recv_01_cam_table_far
+    global Recv_01_cam_table_near
+    global Recv_Cam
+    global Recv_Cam_table
+    global Recv_cam_table_far
+    global Recv_cam_table_near
+    global rx
+    global ry
+    global rz
+    global Send_Cam
+    global station_number
+    global suffix
+    global x
+    global y
+    global z
+    global current_cam_pose
+    global Conversion_method
+    global cnc_01_pick_new
+    global cnc_01_put_new
+    global config_pose_var
+    global config_pose_var_1
+    global config_pose_var_2
+    global config_pose_var_3
+    global config_pose_var_4
+    global config_pose_var_5
+    global config_pose_var_6
+    global config_pose_var_7
+    global cnc_02_cam_far
+    global cnc_02_cam_far_template
+    global cnc_02_cam_near
+    global cnc_02_cam_near_template
+    global cnc_02_pick
+    global cnc_02_put
+    global Recv_02_cam_table_far
+    global Recv_02_cam_table_near
+    global cnc_02_pick_new
+    global cnc_02_put_new
+    global u26469u26009u23618u25968
+    global u24490u29615u27425u25968
+    global u24403u21069u23618u25968
+    global config_pose_var_8
+    global config_pose_var_9
+    global config_pose_var_10
+    global cnc_03_cam_far
+    global cnc_03_cam_far_template
+    global cnc_03_cam_near
+    global cnc_03_cam_near_template
+    global cnc_03_pick
+    global cnc_03_put
+    global Recv_03_cam_table_far
+    global Recv_03_cam_table_near
+    global cnc_03_pick_new
+    global cnc_03_put_new
+    global cnc_04_cam_far
+    global cnc_04_cam_far_template
+    global cnc_04_cam_near
+    global cnc_04_cam_near_template
+    global cnc_04_pick
+    global cnc_04_put
+    global Recv_04_cam_table_far
+    global Recv_04_cam_table_near
+    global cnc_04_pick_new
+    global cnc_04_put_new
+    global cnc_05_cam_far
+    global cnc_05_cam_far_template
+    global cnc_05_cam_near
+    global cnc_05_cam_near_template
+    global cnc_05_pick
+    global cnc_05_put
+    global Recv_05_cam_table_far
+    global Recv_05_cam_table_near
+    global cnc_05_pick_new
+    global cnc_05_put_new
+    global cnc_02_pick_2
+    global cnc_02_put_2
+    global cnc_03_pksoak2_2Pickdrop
+    global cnc_03_pksoak2_2punce
+    global config_pose_var_11
+    global config_pose_var_12
+    global cnc_02_pksoak1_2Pickdrop
+    global cnc_02_pksoak1_2safe
+    global u31532u19968u27425u25235u21462u26479u21495u35760u24518
+    global u31532u20108u27425u25235u21462u26479u21495u35760u24518
+    global u31532u19977u27425u25235u21462u26479u21495u35760u24518
+    global u31532u22235u27425u25235u21462u26479u21495u35760u24518
+    global u31532u20116u27425u25235u21462u26479u21495u35760u24518
+    global u31532u20845u27425u25235u21462u26479u21495u35760u24518
+    global u24403u21069u20572u36710u20301_u35843u24230
+    global u25235u25918AGVu32622u21488u39034u24207_u35843u24230
+    global no_row
+    global no_col
+    global curr_no_up
+    global pick_dry_x
+    global pick_dry_xu19978u26041
+    $ LINE: (242, "赋值")
+    config_pose_var = elicopy.deepcopy(cnc_pose_transformation(config_pose_var))
+    $ LINE: (243, "赋值")
+    pick_dry_x = config_pose_var
+    # Begin: ELITECO Plugin Task Node
+    #   Source: ELITECO: Plugin Offset, 1.2.14.0, ELITE ROBOTS
+    #   Type: 偏移 位姿: pick_dry_x上方(偏移自 'pick_dry_x')
+    $ LINE: (244, "偏移 位姿: pick_dry_x上方(偏移自 'pick_dry_x')")
+    pick_dry_xu19978u26041 = pose_add([0.0, 0.0, 0.07, 0.0, 0.0, 0.0], pick_dry_x)
+    # End: ELITECO Plugin Task Node
+    $ LINE: (245, "MoveL")
+    $ LINE: (246, "pick_dry_x上方", "after")
+    movel(pick_dry_xu19978u26041, a=1.2, v=0.25)
+    $ LINE: (247, "pick_dry_x", "after")
+    movel(pick_dry_x, a=1.2, v=0.25)
+    $ LINE: (248, "脚本")
+    CLOSE_CMD = bytes.fromhex("0106006C0002C816") # 关闭指令（字节流）
+    
+    # ==================== RS485辅助函数 ====================
+    def send_hex_command(cmd_bytes):
+        ret = serial_write(cmd_bytes, port="/dev/ttyS2")
+        if not ret:
+            textmsg("发送失败")
+    
+    # ==================== 主程序 ====================
+    send_hex_command(CLOSE_CMD)
+    recv_data = serial_read(512, is_number=False, timeout=1.0)
+    if recv_data:
+        textmsg("接收数据: " + recv_data.hex())
+        # 检查到位信号
+        #if recv_data == ONPOSE:
+        textmsg("设备已打开到位")
+    $ LINE: (249, "pick_dry_x上方", "after")
+    movel(pick_dry_xu19978u26041, a=1.2, v=0.25)
+    $ LINE: (250, "MoveJ")
+    $ LINE: (251, "路点_2", "after")
+    movej(get_inverse_kin(u36335u28857_2_p, qnear=u36335u28857_2_q), a=1.3962634015954636, v=1.0471975511965976)
+    $ LINE: (252, "MoveJ")
+    $ LINE: (253, "home", "after")
+    movej(get_inverse_kin(home_p, qnear=home_q), a=1.3962634015954636, v=1.0471975511965976)
+  end
+  # 编带机放料
+  def u32534u24102u26426u25918u26009():
+    $ LINE: (254, "编带机放料")
+    global u35843u24230u32473u30340u26426u21488u21495
+    global u35843u24230u32473u30340agvu19978u25235u21462u28857u20301
+    global u35843u24230u32473u30340u25235u21462u28857u20301
+    global u35843u24230u32473u30340u25235u21462u27425u25968
+    global u39118u24178u26426u28857u20301
+    global u39118u24178u26426u21462u26009u27425u25968
+    global u35843u24230u32473u30340u20219u21153u31867u22411
+    global u30456u26426u25293u29031u26631u24535u20301
+    global u39118u24178u26426u25235u21462u28857u20301u35745u25968
+    global u39118u24178u26426u21462u26009u35745u25968
+    global u28024u278731u22352u26631u31995
+    global alarm_status
+    global cnc_01_cam_far
+    global cnc_01_cam_far_template
+    global cnc_01_cam_near
+    global cnc_01_cam_near_template
+    global cnc_cam_far
+    global cnc_cam_far_template
+    global cnc_cam_near
+    global cnc_cam_near_template
+    global cnc_pick
+    global cnc_pick_new
+    global cnc_put
+    global cnc_put_new
+    global Recv_01_cam_table_far
+    global Recv_01_cam_table_near
+    global Recv_Cam
+    global Recv_Cam_table
+    global Recv_cam_table_far
+    global Recv_cam_table_near
+    global rx
+    global ry
+    global rz
+    global Send_Cam
+    global station_number
+    global suffix
+    global x
+    global y
+    global z
+    global current_cam_pose
+    global Conversion_method
+    global cnc_01_pick_new
+    global cnc_01_put_new
+    global config_pose_var
+    global config_pose_var_1
+    global config_pose_var_2
+    global config_pose_var_3
+    global config_pose_var_4
+    global config_pose_var_5
+    global config_pose_var_6
+    global config_pose_var_7
+    global cnc_02_cam_far
+    global cnc_02_cam_far_template
+    global cnc_02_cam_near
+    global cnc_02_cam_near_template
+    global cnc_02_pick
+    global cnc_02_put
+    global Recv_02_cam_table_far
+    global Recv_02_cam_table_near
+    global cnc_02_pick_new
+    global cnc_02_put_new
+    global u26469u26009u23618u25968
+    global u24490u29615u27425u25968
+    global u24403u21069u23618u25968
+    global config_pose_var_8
+    global config_pose_var_9
+    global config_pose_var_10
+    global cnc_03_cam_far
+    global cnc_03_cam_far_template
+    global cnc_03_cam_near
+    global cnc_03_cam_near_template
+    global cnc_03_pick
+    global cnc_03_put
+    global Recv_03_cam_table_far
+    global Recv_03_cam_table_near
+    global cnc_03_pick_new
+    global cnc_03_put_new
+    global cnc_04_cam_far
+    global cnc_04_cam_far_template
+    global cnc_04_cam_near
+    global cnc_04_cam_near_template
+    global cnc_04_pick
+    global cnc_04_put
+    global Recv_04_cam_table_far
+    global Recv_04_cam_table_near
+    global cnc_04_pick_new
+    global cnc_04_put_new
+    global cnc_05_cam_far
+    global cnc_05_cam_far_template
+    global cnc_05_cam_near
+    global cnc_05_cam_near_template
+    global cnc_05_pick
+    global cnc_05_put
+    global Recv_05_cam_table_far
+    global Recv_05_cam_table_near
+    global cnc_05_pick_new
+    global cnc_05_put_new
+    global cnc_02_pick_2
+    global cnc_02_put_2
+    global cnc_03_pksoak2_2Pickdrop
+    global cnc_03_pksoak2_2punce
+    global config_pose_var_11
+    global config_pose_var_12
+    global cnc_02_pksoak1_2Pickdrop
+    global cnc_02_pksoak1_2safe
+    global u31532u19968u27425u25235u21462u26479u21495u35760u24518
+    global u31532u20108u27425u25235u21462u26479u21495u35760u24518
+    global u31532u19977u27425u25235u21462u26479u21495u35760u24518
+    global u31532u22235u27425u25235u21462u26479u21495u35760u24518
+    global u31532u20116u27425u25235u21462u26479u21495u35760u24518
+    global u31532u20845u27425u25235u21462u26479u21495u35760u24518
+    global u24403u21069u20572u36710u20301_u35843u24230
+    global u25235u25918AGVu32622u21488u39034u24207_u35843u24230
+    global no_row
+    global no_col
+    global curr_no_up
+    global pick_dry_x
+    global pick_dry_xu19978u26041
+    $ LINE: (255, "赋值")
+    config_pose_var = elicopy.deepcopy(cnc_pose_transformation(config_pose_var))
+    # Begin: ELITECO Plugin Task Node
+    #   Source: ELITECO: Plugin Offset, 1.2.14.0, ELITE ROBOTS
+    #   Type: 偏移 位姿: config_pose_var_1(偏移自 'config_pose_var')
+    $ LINE: (256, "偏移 位姿: config_pose_var_1(偏移自 'config_pose_var')")
+    config_pose_var_1 = pose_add([0.0, 0.0, 0.05, 0.0, 0.0, 0.0], config_pose_var)
+    # End: ELITECO Plugin Task Node
+    $ LINE: (262, "MoveL")
+    $ LINE: (263, "config_pose_var_1", "after")
+    movel(config_pose_var_1, a=1.2, v=0.25)
+    $ LINE: (264, "config_pose_var", "after")
+    movel(config_pose_var, a=1.2, v=0.25)
+    $ LINE: (265, "脚本")
+    OPEN_CMD = bytes.fromhex("0106006C00018817")  # 打开指令（字节流）
+    CLOSE_CMD = bytes.fromhex("0106006C0002C816") # 关闭指令（字节流）
+    ONPOSE = bytes.fromhex("010300A2000125E8")    # 到位指令（字节流）
+    
+    # ==================== RS485辅助函数 ====================
+    def send_hex_command(cmd_bytes):
+        ret = serial_write(cmd_bytes, port="/dev/ttyS2")
+        if not ret:
+            textmsg("发送失败")
+    
+    # ==================== 主程序 ====================
+    send_hex_command(OPEN_CMD)
+    recv_data = serial_read(512, is_number=False, timeout=1.0)
+    if recv_data:
+        textmsg("接收数据: " + recv_data.hex())
+        # 检查到位信号
+        if recv_data == ONPOSE:
+            textmsg("设备已打开到位")
+    $ LINE: (266, "config_pose_var_1", "after")
+    movel(config_pose_var_1, a=1.2, v=0.25)
+    $ LINE: (267, "MoveJ")
+    $ LINE: (268, "路点_4", "after")
+    movej(get_inverse_kin(u36335u28857_4_p, qnear=u36335u28857_4_q), a=1.3962634015954636, v=1.0471975511965976)
+    $ LINE: (269, "MoveJ")
+    $ LINE: (270, "home", "after")
+    movej(get_inverse_kin(home_p, qnear=home_q), a=1.3962634015954636, v=1.0471975511965976)
+  end
+  # 相机拍照
+  def u30456u26426u25293u29031():
+    $ LINE: (271, "相机拍照")
+    global u35843u24230u32473u30340u26426u21488u21495
+    global u35843u24230u32473u30340agvu19978u25235u21462u28857u20301
+    global u35843u24230u32473u30340u25235u21462u28857u20301
+    global u35843u24230u32473u30340u25235u21462u27425u25968
+    global u39118u24178u26426u28857u20301
+    global u39118u24178u26426u21462u26009u27425u25968
+    global u35843u24230u32473u30340u20219u21153u31867u22411
+    global u30456u26426u25293u29031u26631u24535u20301
+    global u39118u24178u26426u25235u21462u28857u20301u35745u25968
+    global u39118u24178u26426u21462u26009u35745u25968
+    global u28024u278731u22352u26631u31995
+    global alarm_status
+    global cnc_01_cam_far
+    global cnc_01_cam_far_template
+    global cnc_01_cam_near
+    global cnc_01_cam_near_template
+    global cnc_cam_far
+    global cnc_cam_far_template
+    global cnc_cam_near
+    global cnc_cam_near_template
+    global cnc_pick
+    global cnc_pick_new
+    global cnc_put
+    global cnc_put_new
+    global Recv_01_cam_table_far
+    global Recv_01_cam_table_near
+    global Recv_Cam
+    global Recv_Cam_table
+    global Recv_cam_table_far
+    global Recv_cam_table_near
+    global rx
+    global ry
+    global rz
+    global Send_Cam
+    global station_number
+    global suffix
+    global x
+    global y
+    global z
+    global current_cam_pose
+    global Conversion_method
+    global cnc_01_pick_new
+    global cnc_01_put_new
+    global config_pose_var
+    global config_pose_var_1
+    global config_pose_var_2
+    global config_pose_var_3
+    global config_pose_var_4
+    global config_pose_var_5
+    global config_pose_var_6
+    global config_pose_var_7
+    global cnc_02_cam_far
+    global cnc_02_cam_far_template
+    global cnc_02_cam_near
+    global cnc_02_cam_near_template
+    global cnc_02_pick
+    global cnc_02_put
+    global Recv_02_cam_table_far
+    global Recv_02_cam_table_near
+    global cnc_02_pick_new
+    global cnc_02_put_new
+    global u26469u26009u23618u25968
+    global u24490u29615u27425u25968
+    global u24403u21069u23618u25968
+    global config_pose_var_8
+    global config_pose_var_9
+    global config_pose_var_10
+    global cnc_03_cam_far
+    global cnc_03_cam_far_template
+    global cnc_03_cam_near
+    global cnc_03_cam_near_template
+    global cnc_03_pick
+    global cnc_03_put
+    global Recv_03_cam_table_far
+    global Recv_03_cam_table_near
+    global cnc_03_pick_new
+    global cnc_03_put_new
+    global cnc_04_cam_far
+    global cnc_04_cam_far_template
+    global cnc_04_cam_near
+    global cnc_04_cam_near_template
+    global cnc_04_pick
+    global cnc_04_put
+    global Recv_04_cam_table_far
+    global Recv_04_cam_table_near
+    global cnc_04_pick_new
+    global cnc_04_put_new
+    global cnc_05_cam_far
+    global cnc_05_cam_far_template
+    global cnc_05_cam_near
+    global cnc_05_cam_near_template
+    global cnc_05_pick
+    global cnc_05_put
+    global Recv_05_cam_table_far
+    global Recv_05_cam_table_near
+    global cnc_05_pick_new
+    global cnc_05_put_new
+    global cnc_02_pick_2
+    global cnc_02_put_2
+    global cnc_03_pksoak2_2Pickdrop
+    global cnc_03_pksoak2_2punce
+    global config_pose_var_11
+    global config_pose_var_12
+    global cnc_02_pksoak1_2Pickdrop
+    global cnc_02_pksoak1_2safe
+    global u31532u19968u27425u25235u21462u26479u21495u35760u24518
+    global u31532u20108u27425u25235u21462u26479u21495u35760u24518
+    global u31532u19977u27425u25235u21462u26479u21495u35760u24518
+    global u31532u22235u27425u25235u21462u26479u21495u35760u24518
+    global u31532u20116u27425u25235u21462u26479u21495u35760u24518
+    global u31532u20845u27425u25235u21462u26479u21495u35760u24518
+    global u24403u21069u20572u36710u20301_u35843u24230
+    global u25235u25918AGVu32622u21488u39034u24207_u35843u24230
+    global no_row
+    global no_col
+    global curr_no_up
+    global pick_dry_x
+    global pick_dry_xu19978u26041
+    $ LINE: (272, "赋值")
+    station_number = modbus_get_signal_status("MODBUS_机台号")
+    $ LINE: (273, "脚本")
+    AetherVision_Sentinel()
+  end
+  # Before Start Preamble Script.
+  $ LINE: (2, "开始前")
+  $ LINE: (3, "脚本")
+  # ==================== 配置参数 ====================
+  OPEN_CMD = bytes.fromhex("0106006C00018817")  # 打开指令（字节流）
+  CLOSE_CMD = bytes.fromhex("0106006C0002C816") # 关闭指令（字节流）
+  ONPOSE = bytes.fromhex("010300A2000125E8")    # 到位指令（字节流）
+  
+  BAUD_RATE = 115200      # 波特率
+  DATA_BITS = 8           # 数据位
+  PARITY = "N"            # 校验位（无）
+  STOP_BITS = 1           # 停止位
+  
+  # ==================== RS485辅助函数 ====================
+  def send_hex_command(cmd_bytes):
+      ret = serial_write(cmd_bytes, port="/dev/ttyS2")
+      if not ret:
+          textmsg("发送失败")
+  
+  # ==================== 主程序 ====================
+  def main():
+      # 配置RS485通信 (8.2.2)
+      config_success = serial_config(
+          enable=True,
+          baud=BAUD_RATE,
+          parity_bit=0 if PARITY=="N" else 1,  # 0=无校验
+          stop_bit=STOP_BITS,
+          port="/dev/ttyS2"
+      )
+      if not config_success:
+          textmsg("RS485配置失败", error=True)
+          return
+  
+  start_thread(main,(), detach_mode=False)
+  $ LINE: (4, "脚本")
+  def pallet(p10,p20,p30,p40,curr_no):
+      # 输入当前码垛个数，第一到第四个点，其中p10-p20为row方向，p10-p40为col方向
+          # p10-----no_row---------p20
+      # |                       |
+      # |                       |
+      # no_col                |
+      # |                       |
+      # |                       |
+      # |                       |
+      #p40-----------------------p30
+      # global curr_no
+      global no_row
+      global no_col
+  
+      #curr_no = read_port_register(262)
+      #textmsg("当前抓取位置",curr_no)
+      # p10,p20,p30,p40基于base
+      # 码垛个数从0开始
+      # height为层高，可以是负数
+      # no_row：第一个方向的个数
+      # no_col: 第二个方向的个数
+      # no_layer: 高度方向个数
+      height = 0
+      #no_row = 4
+      #no_col = 4
+      no_layer = 1
+      user = [0,0,0,0,0,0]
+      p1 = p10.copy()
+      p2 = p20.copy()
+      p3 = p30.copy()
+      p4 = p40.copy()
+  
+      p1_in_user = pose_trans(pose_inv(user),p1)
+      p2_in_user = pose_trans(pose_inv(user),p2)
+      p3_in_user = pose_trans(pose_inv(user),p3)
+      p4_in_user = pose_trans(pose_inv(user),p4)
+  
+      curr_layer = curr_no //(no_row*no_col)
+      no_in_layer = curr_no %(no_row*no_col)
+      curr_row = (no_in_layer) % no_row
+      curr_col = (no_in_layer) //no_row
+  
+      if no_row==1 :
+          no_row=2
+      if no_col==1:
+          no_col =2
+  
+      outpos1 = interpolate_pose(p1_in_user,p2_in_user,curr_row/(no_row-1))
+      outpos2 = interpolate_pose(p4_in_user,p3_in_user,curr_row/(no_row-1))
+      outpos3 = interpolate_pose(outpos1,outpos2,curr_col/(no_col-1))
+      outpos3[2] = outpos3[2] + height*curr_layer
+      # 把用户坐标系下的值转会base下并返回
+      return pose_trans(user,outpos3)
+  end
+  $ LINE: (5, "脚本")
+  import logging
+  import os
+  from datetime import datetime, timedelta
+  
+  # 日志存放目录
+  log_dir = "/rbctrl/EliRobot_share/program/logs"
+  os.makedirs(log_dir, exist_ok=True)
+  
+  def get_log_filepath():
+      """获取当天的日志文件路径"""
+      today_str = datetime.now().strftime("%Y-%m-%d")
+      return os.path.join(log_dir, "app_" + today_str + ".log")
+  
+  def setup_logger():
+      """设置日志记录器"""
+      log_filepath = get_log_filepath()
+  
+      logger = logging.getLogger()
+      logger.setLevel(logging.INFO)
+  
+      # 移除已有的 Handler，防止重复添加
+      if logger.hasHandlers():
+          logger.handlers.clear()
+  
+      handler = logging.FileHandler(log_filepath, encoding="utf-8")
+      handler.setFormatter(logging.Formatter('[%(asctime)s] %(message)s', '%Y-%m-%d %H:%M:%S'))
+  
+      logger.addHandler(handler)
+  
+  def log_print(*args):
+      """记录日志"""
+      setup_logger()  # 确保每次都检查是否是新的日志文件
+      message = " ".join(map(str, args))
+      logging.info(message)
+  
+  # 删除 15 天前的日志文件
+  def clean_old_logs():
+      cutoff_date = datetime.now().date() - timedelta(days=15)
+  
+      for filename in os.listdir(log_dir):
+          if filename.startswith("app_") and filename.endswith(".log"):
+              try:
+                  file_date_str = filename[4:14]  # 提取日期部分 2025-03-06
+                  file_date = datetime.strptime(file_date_str, "%Y-%m-%d").date()
+  
+                  if file_date < cutoff_date:
+                      os.remove(os.path.join(log_dir, filename))
+                      print("已删除日志文件: " + filename)
+              except Exception as e:
+                  print("删除日志 " + filename + " 失败: " + str(e))
+  
+  # 先清理旧日志
+  clean_old_logs()
+  
+  # 记录日志
+  log_print("任务程序日志记录启动")
+  $ LINE: (6, "脚本")
+  #拆分相机数据，单位转换
+  def extract_pose(pose_str):
+    import re
+    global visor_terminal_result
+    global visor_QR_ID
+    global Recv_cam_table_far
+    global Recv_cam_table_near
+    global alarm_status
+    global current_cam_pose
+    global Conversion_method
+    global x
+    global y
+    global z
+    global rx
+    global ry
+    global rz
+  
+    visor_QR_ID = ""
+    pattern = r'\((.*?)\)'
+    match = re.search(pattern,pose_str)
+  
+    if match:
+      numbers = match.group(1).split(',')
+      result_numbers = numbers[1:7]
+      if len(numbers)>7:
+        result_string = numbers[7:9]
+        if result_string[0]=="P":
+          visor_QR_ID = result_string[1]
+    else:
+      textmsg("parse pose failed, data is " + pose_str)
+      visor_terminal_result = False
+      alarm_status = 1
+      return
+  
+    if result_numbers[0] == '0' and result_numbers[1] == '0':
+      textmsg("pose is 0")
+      visor_terminal_result = False
+      alarm_status = 2
+      return
+  
+    pose = list(map(int, result_numbers))
+    pose = [pose[0] / 1000, pose[1] / 1000, pose[2] / 1000, pose[3] / 1000, pose[4] / 1000, pose[5] / 1000]
+    if current_cam_pose == 1 and Conversion_method == 1:
+      Recv_cam_table_far[3] = r2d(cnc_cam_far_template[3])
+      Recv_cam_table_far[4] = r2d(cnc_cam_far_template[4])
+      Recv_cam_table_far[5] = r2d(cnc_cam_far_template[5])
+      x = abs(Recv_cam_table_far[0]*1000-pose[0])
+      y = abs(Recv_cam_table_far[1]*1000-pose[1])
+      z = abs(Recv_cam_table_far[2]*1000-pose[2])
+      rx = abs(Recv_cam_table_far[3]-pose[3])
+      ry = abs(Recv_cam_table_far[4]-pose[4])
+      rz = abs(Recv_cam_table_far[5]-pose[5])
+      if x>5000 or y>5000 or z>5000 or rx>3000 or ry>3000 or rz>10000:
+        textmsg("高处位置偏差过大")
+        visor_terminal_result = False
+        alarm_status = 3
+        return
+    elif current_cam_pose == 2 and Conversion_method == 1:
+      Recv_cam_table_near[3] = r2d(cnc_cam_near_template[3])
+      Recv_cam_table_near[4] = r2d(cnc_cam_near_template[4])
+      Recv_cam_table_near[5] = r2d(cnc_cam_near_template[5])
+      x = abs(Recv_cam_table_near[0]*1000-pose[0])
+      y = abs(Recv_cam_table_near[1]*1000-pose[1])
+      z = abs(Recv_cam_table_near[2]*1000-pose[2])
+      rx = abs(Recv_cam_table_near[3]-pose[3])
+      ry = abs(Recv_cam_table_near[4]-pose[4])
+      rz = abs(Recv_cam_table_near[5]-pose[5])
+      if x>2000 or y>2000 or z>2000 or rx>3000 or ry>3000 or rz>3000:
+        textmsg("低处位置偏差过大")
+        visor_terminal_result = False
+        alarm_status = 4
+        return
+    elif current_cam_pose == 1 and Conversion_method == 2:
+      x = abs(pose[0])
+      y = abs(pose[1])
+      z = abs(pose[2])
+      rx = abs(pose[3])
+      ry = abs(pose[4])
+      rz = abs(pose[5])
+      if x>5000 or y>5000 or z>5000 or rx>3000 or ry>3000 or rz>10000:
+        textmsg("高处位置偏差过大")
+        visor_terminal_result = False
+        alarm_status = 3
+        return
+    elif current_cam_pose == 2 and Conversion_method == 2:
+      x = abs(pose[0])
+      y = abs(pose[1])
+      z = abs(pose[2])
+      rx = abs(pose[3])
+      ry = abs(pose[4])
+      rz = abs(pose[5])
+      if x>2000 or y>2000 or z>2000 or rx>3000 or ry>3000 or rz>3000:
+        textmsg("低处位置偏差过大")
+        visor_terminal_result = False
+        alarm_status = 4
+        return
+    pose = [pose[0] / 1000, pose[1] / 1000, pose[2] / 1000, d2r(pose[3]), d2r(pose[4]), d2r(pose[5])]
+    visor_terminal_result = True
+    textmsg("pose is " + str(pose))
+    return pose
+  # 示教偏移坐标转换
+  def cal_trsf(offset, referer):
+    try:
+      target = pose_trans(offset, referer)
+      return target
+    except Exception as e:
+      textmsg("Error: "+ str(offset))
+      raise e
+  # 不需要示教偏移坐标转换
+  def cal_trsf_template(frist_template, new_template, Grasp_pose):
+  
+    try:
+      Grasp_pose_to_template = pose_trans(pose_inv(frist_template), Grasp_pose)
+      new_grasp_pose = pose_trans(new_template,Grasp_pose_to_template)
+      return new_grasp_pose
+    except Exception as e:
+      textmsg("Error: "+ str(new_template))
+      raise e
+  # 获取相机状态
+  def get_cam_state():
+      global visor_terminal_result
+      Cam_State = visor_terminal_result
+      return Cam_State
+  # 触发相机，获取相机数据
+  def action_cam():
+    global Send_Cam
+    global Recv_Cam
+    global Recv_Cam_table
+    global cnc_cam_far_template
+    global cnc_cam_near_template
+    global cnc_cam_far
+    global cnc_cam_near
+    global alarm_status
+    global current_cam_pose
+    global Conversion_method
+    trigger_cam_num = 0
+    alarm_status = 0
+  
+    Conversion_method = 1
+    sleep(0.1)
+    movel(cnc_cam_far, a=1.2, v=2.0)
+    visor_changeJob(1, "任务1", 0)
+    Send_Cam = "TRR100"+visor__poseToVisorStr(get_actual_tcp_pose())
+    visor_terminal_result = False
+    visor_terminal_result = visor_terminal(1, Send_Cam, 3000)
+    Recv_Cam = visor_getResponse(1)
+    current_cam_pose = 1
+    Recv_Cam_table=extract_pose(Recv_Cam)
+    Cam_State=get_cam_state()
+    trigger_cam_num = trigger_cam_num + 1
+    log_print("触发拍照坐标发送字符串",Send_Cam,"接受的坐标",Recv_Cam_table,"相机状态",Cam_State,"拍照次数",trigger_cam_num)
+    if (Cam_State== False ):
+      from math import radians,cos,sin
+      radius = 20
+      angle = 0
+      while (angle<360 and Cam_State== False ):
+        var_p = elicopy.deepcopy(pose_add(cnc_cam_far, [radius*cos(radians(angle))/1000,radius*sin(radians(angle))/1000,0,0,0,0]))
+        movel(var_p, a=1.2, v=0.25)
+        Send_Cam = "TRR100"+visor__poseToVisorStr(get_actual_tcp_pose())
+        visor_terminal_result = False
+        visor_terminal_result = visor_terminal(1, Send_Cam, 3000)
+        Recv_Cam = visor_getResponse(1)
+        Recv_Cam_table=extract_pose(Recv_Cam)
+        Cam_State=get_cam_state()
+        trigger_cam_num = trigger_cam_num + 1
+        log_print("触发拍照坐标发送字符串",Send_Cam,"接受的坐标",Recv_Cam_table,"相机状态",Cam_State,"拍照次数",trigger_cam_num)
+        angle = angle+90
+        if (Cam_State== False ):
+          log_print("高处拍照失败")
+        elif (angle>=360 and Cam_State== False ):
+          alarm_status = 5
+          return
+        else:
+          if Conversion_method == 1:
+            cam_law_pose=cal_trsf_template(cnc_cam_far_template,Recv_Cam_table,cnc_cam_near)
+          elif Conversion_method == 2:
+            cam_law_pose=cal_trsf(Recv_Cam_table,cnc_cam_near)
+          else:
+            textmsg("坐标转换方法设置错误")
+          log_print("高处拍照成功")
+    else:
+      if Conversion_method == 1:
+        cam_law_pose=cal_trsf_template(cnc_cam_far_template,Recv_Cam_table,cnc_cam_near)
+      elif Conversion_method == 2:
+        cam_law_pose=cal_trsf(Recv_Cam_table,cnc_cam_near)
+      else:
+        textmsg("坐标转换方法设置错误")
+      log_print("高处拍照成功")
+    if (Cam_State):
+      movel(cam_law_pose, a=1.2, v=0.8)
+      sleep(0.5)
+      visor_changeJob(1, "任务2", 0)
+      Send_Cam = "TRR100"+visor__poseToVisorStr(get_actual_tcp_pose())
+      visor_terminal_result = False
+      visor_terminal_result = visor_terminal(1, Send_Cam, 3000)
+      Recv_Cam = visor_getResponse(1)
+      current_cam_pose = 2
+      Recv_Cam_table=extract_pose(Recv_Cam)
+      Cam_State=get_cam_state()
+      trigger_cam_num = trigger_cam_num + 1
+      log_print("触发拍照坐标发送字符串",Send_Cam,"接受的坐标",Recv_Cam_table,"相机状态",Cam_State,"拍照次数",trigger_cam_num)
+      if (Cam_State== False ):
+        log_print("低处拍照失败")
+        from math import radians,cos,sin
+        radius = 3
+        angle = 0
+        while (angle<360 and Cam_State== False ):
+          var_p = elicopy.deepcopy(pose_add(cam_law_pose, [radius*cos(radians(angle))/1000,radius*sin(radians(angle))/1000,0,0,0,0]))
+          movel(var_p, a=1.2, v=0.25)
+          Send_Cam = "TRR100"+visor__poseToVisorStr(get_actual_tcp_pose())
+          visor_terminal_result = False
+          visor_terminal_result = visor_terminal(1, Send_Cam, 3000)
+          Recv_Cam = visor_getResponse(1)
+          Recv_Cam_table=extract_pose(Recv_Cam)
+          Cam_State=get_cam_state()
+          trigger_cam_num = trigger_cam_num + 1
+          log_print("触发拍照坐标发送字符串",Send_Cam,"接受的坐标",Recv_Cam_table,"相机状态",Cam_State,"拍照次数",trigger_cam_num)
+          angle = angle+90
+          if (Cam_State== False ):
+            log_print("低处拍照失败")
+          elif (angle>=360 and Cam_State== False ):
+            alarm_status = 6
+            return
+          else:
+            log_print("低处拍照成功")
+      else:
+        textmsg("低处拍照成功")
+      if not(Cam_State== False ):
+        return
+  # 设置任务站点号
+  def set_cnc_vars():
+    global cnc_pick
+    global cnc_put
+    global cnc_cam_far
+    global cnc_cam_near
+    global cnc_cam_far_template
+    global cnc_cam_near_template
+    global Recv_cam_table_far
+    global Recv_cam_table_near
+    global station_number
+    global suffix
+    if station_number < 10:
+        suffix = "_0" + str(station_number)
+    else:
+        suffix = "_" + str(station_number)
+    cnc_cam_far = globals().get("cnc" + suffix + "_cam_far", None)
+    cnc_cam_near = globals().get("cnc" + suffix + "_cam_near", None)
+    cnc_cam_far_template = globals().get("cnc" + suffix + "_cam_far_template", None)
+    cnc_cam_near_template = globals().get("cnc" + suffix + "_cam_near_template", None)
+    log_print("CNC坐标赋值",cnc_pick, cnc_put, cnc_cam_far, cnc_cam_near, cnc_cam_far_template, cnc_cam_near_template)
+  # 计算最终抓取位置
+  def cnc_pose_transformation(cnc_pick):
+    global cnc_cam_far
+    global cnc_cam_near_template
+    global cnc_pick_new
+    global cnc_put_new
+    global Recv_Cam_table
+  
+    cnc_pick_new = cal_trsf_template(cnc_cam_near_template, Recv_Cam_table, cnc_pick)
+    # cnc_put_new = cal_trsf_template(cnc_cam_near_template, Recv_Cam_table, cnc_put)
+    # cnc_pick_new = cal_trsf(Recv_Cam_table,cam_law_pose,cnc_pick_new)
+    # cnc_put_new = cal_trsf(Recv_Cam_table,cam_law_pose,cnc_put_new)
+    log_print("坐标转换",cnc_pick_new)
+    return cnc_pick_new
+  #记录相机基准位置
+  def base_pose():
+    global Send_Cam
+    global Recv_Cam
+    global Recv_Cam_table
+    global cnc_cam_far_template
+    global cnc_cam_near_template
+    global cnc_cam_far
+    global cnc_cam_near
+    global suffix
+  
+    set_cnc_vars()
+    sleep(0.1)
+    movel(cnc_cam_far, a=1.2, v=2.0)
+    visor_changeJob(1, "任务1", 0)
+    Send_Cam = "TRR100"+visor__poseToVisorStr(get_actual_tcp_pose())
+    visor_terminal_result = False
+    visor_terminal_result = visor_terminal(1, Send_Cam, 3000)
+    Recv_Cam = visor_getResponse(1)
+    Recv_Cam_table=extract_pose(Recv_Cam)
+    globals()["cnc"+suffix+"_cam_far_template"] = Recv_Cam_table
+    globals()["Recv" + suffix + "_cam_table_far"] = Recv_Cam_table
+  
+    sleep(0.1)
+    movel(cnc_cam_near, a=1.2, v=2.0)
+    visor_changeJob(1, "任务2", 0)
+    Send_Cam = "TRR100"+visor__poseToVisorStr(get_actual_tcp_pose())
+    visor_terminal_result = False
+    visor_terminal_result = visor_terminal(1, Send_Cam, 3000)
+    Recv_Cam = visor_getResponse(1)
+    Recv_Cam_table=extract_pose(Recv_Cam)
+    globals()["cnc"+suffix+"_cam_near_template"] = Recv_Cam_table
+    globals()["Recv" + suffix + "_cam_table_near"] = Recv_Cam_table
+  
+  #主程序
+  def AetherVision_Sentinel():
+    global alarm_status
+    global visor_terminal_result
+    set_cnc_vars()
+    action_cam()
+    while True:
+      if (alarm_status == 1 and visor_terminal_result == False):
+        popup("解析位姿失败", "警告", True, False, blocking=True)
+        action_cam()
+      elif (alarm_status == 1 and visor_terminal_result == False):
+        popup("位姿为空", "警告", True, False, blocking=True)
+        action_cam()
+      elif (alarm_status == 3 and visor_terminal_result == False):
+        popup("高处位置偏差过大", "警告", True, False, blocking=True)
+        action_cam()
+      elif (alarm_status == 4 and visor_terminal_result == False):
+        popup("低处位置偏差过大", "警告", True, False, blocking=True)
+        action_cam()
+      elif (alarm_status == 5 and visor_terminal_result == False):
+        popup("高处拍照失败", "警告", True, False, blocking=True)
+        action_cam()
+      elif (alarm_status == 6 and visor_terminal_result == False):
+        popup("低处拍照失败", "警告", True, False, blocking=True)
+        action_cam()
+      else:
+        break
+  #需在示教器全局变量定义
+  def global_var_define():
+    global station_number # 任务站点号
+    global cnc_cam_far # 相机远点坐标
+    global cnc_cam_near # 相机近点坐标
+    global cnc_cam_far_template # 相机远点模板坐标
+    global cnc_cam_near_template # 相机近点模板坐标
+    global Send_Cam # 发送的位姿字符串
+    global Recv_Cam # 接受的位姿字符串
+    global Recv_Cam_table # 接受的位姿列表
+    global cnc_01_cam_far # 站点1相机远点坐标
+    global cnc_01_cam_near # 站点1相机近点坐标
+    global cnc_01_cam_far_template # 站点1相机远点模板坐标
+    global cnc_01_cam_near_template # 站点1相机近点模板坐标
+    global cnc_pick_new # 最终抓取位置
+    global cnc_put_new # 最终放置位置
+    global Recv_01_cam_table_far #用于判断远点位姿是否偏差过大
+    global Recv_01_cam_table_near #用于判断近点位姿是否偏差过大
+    global alarm_status # 报警状态
+    global current_cam_pose # 当前相机拍照位置,1为远点，2为近点
+    global Conversion_method # 坐标转换方法,1为不示教偏移，2为示教偏移
+    global visor_terminal_result #相机状态
+    global cnc_01_pick # 站点1抓取坐标
+    global cnc_01_put # 站点1放置坐标
+    global cnc_pick # 原始抓取坐标
+    global cnc_put # 原始放置坐标
+    global Recv_cam_table_far #用于判断远点位姿是否偏差过大
+    global Recv_cam_table_near #用于判断近点位姿是否偏差过大
+    global suffix # 站点后缀
+    global x # 位姿x与基准坐标的差值
+    global y # 位姿y与基准坐标的差值
+    global z # 位姿z与基准坐标的差值
+    global rx # 位姿rx与基准坐标的差值
+    global ry # 位姿ry与基准坐标的差值
+    global rz # 位姿rz与基准坐标的差值
+  $ LINE: (7, "赋值")
+  u30456u26426u25293u29031u26631u24535u20301 = 0
+  $ LINE: (8, "赋值")
+  u39118u24178u26426u21462u26009u35745u25968 = 0
+  # Thread Node Preamble Script.
+  # Event Node Preamble Script.
+  # Main Task Script.
+  $ LINE: (11, "机器人主任务")
+  $ LINE: (12, "'做相机模板时打开'")
+  # '做相机模板时打开'
+  $ LINE: (19, "MoveJ")
+  $ LINE: (20, "home", "after")
+  movej(get_inverse_kin(home_p, qnear=home_q), a=1.3962634015954636, v=1.0471975511965976)
+  $ LINE: (21, "暂停")
+  pause()
+  $ LINE: (23, "设置")
+  modbus_set_output_register("任务执行状态", 0)
+  $ LINE: (25, "赋值")
+  u35843u24230u32473u30340u25235u21462u28857u20301 = modbus_get_signal_status("MODBUS_PickPoint")
+  $ LINE: (26, "赋值")
+  u35843u24230u32473u30340u25235u21462u27425u25968 = modbus_get_signal_status("MODBUS_抓取次数")
+  $ LINE: (27, "赋值")
+  u35843u24230u32473u30340agvu19978u25235u21462u28857u20301 = modbus_get_signal_status("MODBUS_抓放顺序")
+  $ LINE: (28, "赋值")
+  u35843u24230u32473u30340u26426u21488u21495 = modbus_get_signal_status("MODBUS_机台号")
+  $ LINE: (29, "赋值")
+  u35843u24230u32473u30340u20219u21153u31867u22411 = modbus_get_signal_status("MODBUS_TaskType")
+  $ LINE: (30, "开关 Exp: 调度给的任务类型")
+  switch_1 = u35843u24230u32473u30340u20219u21153u31867u22411
+  if (1 == switch_1):
+    $ LINE: (31, "情况 1")
+    $ LINE: (33, "'从风干机取料到AGV上'")
+    # '从风干机取料到AGV上'
+    $ LINE: (34, "调用 点位管理")
+    u28857u20301u31649u29702()
+    $ LINE: (35, "MoveJ")
+    $ LINE: (36, "home", "after")
+    movej(get_inverse_kin(home_p, qnear=home_q), a=1.3962634015954636, v=1.0471975511965976)
+    $ LINE: (37, "MoveJ")
+    $ LINE: (38, "路点_2", "after")
+    movej(get_inverse_kin(u36335u28857_2_p, qnear=u36335u28857_2_q), a=1.3962634015954636, v=1.0471975511965976)
+    $ LINE: (39, "If")
+    if (u30456u26426u25293u29031u26631u24535u20301==0):
+      $ LINE: (40, "调用 相机拍照")
+      u30456u26426u25293u29031()
+      $ LINE: (41, "赋值")
+      u30456u26426u25293u29031u26631u24535u20301 = 1
+    end
+    $ LINE: (42, "调用 风干机取料")
+    u39118u24178u26426u21462u26009()
+    $ LINE: (43, "调用 AGV放料")
+    AGVu25918u26009()
+    $ LINE: (44, "赋值")
+    u39118u24178u26426u21462u26009u35745u25968 = u39118u24178u26426u21462u26009u35745u25968+1
+    $ LINE: (45, "If")
+    if (u39118u24178u26426u21462u26009u35745u25968==u35843u24230u32473u30340u25235u21462u27425u25968):
+      $ LINE: (46, "赋值")
+      u30456u26426u25293u29031u26631u24535u20301 = 0
+      $ LINE: (47, "赋值")
+      u39118u24178u26426u21462u26009u35745u25968 = 0
+      $ LINE: (48, "设置")
+      modbus_set_output_register("MODBUS_WorkDone", 1)
+    end
+  elif (2 == switch_1):
+    $ LINE: (49, "情况 2")
+    $ LINE: (50, "'从AGV上取料放至编带机'")
+    # '从AGV上取料放至编带机'
+    $ LINE: (51, "调用 点位管理")
+    u28857u20301u31649u29702()
+    $ LINE: (52, "MoveJ")
+    $ LINE: (53, "home", "after")
+    movej(get_inverse_kin(home_p, qnear=home_q), a=1.3962634015954636, v=1.0471975511965976)
+    $ LINE: (54, "调用 AGV取料")
+    AGVu21462u26009()
+    $ LINE: (55, "MoveJ")
+    $ LINE: (56, "路点_4", "after")
+    movej(get_inverse_kin(u36335u28857_4_p, qnear=u36335u28857_4_q), a=1.3962634015954636, v=1.0471975511965976)
+    $ LINE: (57, "调用 相机拍照")
+    u30456u26426u25293u29031()
+    $ LINE: (58, "MoveJ")
+    $ LINE: (59, "路点_4", "after")
+    movej(get_inverse_kin(u36335u28857_4_p, qnear=u36335u28857_4_q), a=1.3962634015954636, v=1.0471975511965976)
+    $ LINE: (60, "调用 编带机放料")
+    u32534u24102u26426u25918u26009()
+    $ LINE: (61, "MoveJ")
+    $ LINE: (62, "home", "after")
+    movej(get_inverse_kin(home_p, qnear=home_q), a=1.3962634015954636, v=1.0471975511965976)
+    $ LINE: (63, "设置")
+    modbus_set_output_register("MODBUS_WorkDone", 1)
+  else:
+    $ LINE: (64, "默认情况")
+    $ LINE: (65, "等待")
+    sleep(0.01)
+    $ LINE: (66, "弹出窗口: 任务类型异常,请检查")
+    popup("任务类型异常,请检查", "消息", False, False, blocking=True)
+  end
+end

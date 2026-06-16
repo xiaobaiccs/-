@@ -1,0 +1,717 @@
+当前任务：Main
+    初始化变量
+    开始前
+        设置负载: 负载
+        脚本: rs484_init.script
+        脚本: Pallet.script
+        脚本: LOG.script
+        脚本: Sensorpart_morepos.script
+        相机拍照标志位:=0
+        风干机取料计数:=0
+        空杯数量计数:=0
+        调用 料架杯号记忆初始化
+        脚本: open.script
+    机器人主任务
+        '做相机模板时打开'
+        'If True'
+        '做相机模板结束'
+        设置 任务状态=999
+        等待  MODBUS_Start ?= 1
+        等待 : 0.1s
+        调用 初始化信号
+        设置 任务状态=0
+        MoveJ
+            原点
+            'punce_1'
+        调度给的抓取点位:=MODBUS_PickPoint
+        调度给的抓取次数:=MODBUS_抓取次数
+        调度给的agv上抓取点位:=MODBUS_抓放顺序
+        调度给的机台号:=MODBUS_机台号
+        调度给的任务类型:=MODBUS_TaskType
+        开关 Exp: 调度给的任务类型
+            情况 4
+                '从风干机取料到AGV上'
+                If (MODBUS_AGV_停车点位 ?= 6 and MODBUS_机台号 ?= 1) or (MODBUS_AGV_停车点位 ?= 5 and MODBUS_机台号 ?= 2)
+                    等待 : 0.05s
+                    调用 点位管理
+                    MoveJ
+                        punce_1
+                        MoveJ
+                            路点_2
+                    If 相机拍照标志位 ?= 0
+                        调用 相机拍照
+                        相机拍照标志位:=1
+                    调用 风干机取料
+                    调用 AGV放料
+                    风干机取料计数:=风干机取料计数+1
+                    If 风干机取料计数 ?= 调度给的抓取次数
+                        相机拍照标志位:=0
+                        风干机取料计数:=0
+                        设置 MODBUS_WorkDone=1
+                        设置 MODBUS_任务执行状态=1
+                    开关 Exp: MODBUS_抓放顺序
+                        情况 1
+                            设置 MODBUS_rack1_finish=1
+                            设置 MODBUS_任务执行状态=1
+                            设置 任务状态=999
+                        情况 2
+                            设置 MODBUS_rack2_finish=1
+                            设置 MODBUS_任务执行状态=1
+                            设置 任务状态=999
+                        情况 3
+                            设置 MODBUS_rack3_finish=1
+                            设置 MODBUS_任务执行状态=1
+                            设置 任务状态=999
+                        情况 4
+                            设置 MODBUS_rack4_finish=1
+                            设置 MODBUS_任务执行状态=1
+                            设置 任务状态=999
+                        情况 5
+                            设置 MODBUS_rack5_finish=1
+                            设置 MODBUS_任务执行状态=1
+                            设置 任务状态=999
+                        情况 6
+                            设置 MODBUS_rack6_finish=1
+                            设置 MODBUS_任务执行状态=1
+                            设置 任务状态=999
+                ElseIf (MODBUS_AGV_停车点位 ?= 6 and MODBUS_机台号 ?= 2) or (MODBUS_AGV_停车点位 ?= 5 and MODBUS_机台号 ?= 1)
+                    弹出窗口: AGV点位与机台号不匹配
+            情况 5
+                '从AGV上取料放至编带机'
+                调用 点位管理
+                MoveJ
+                    原点
+                If 3≤调度给的机台号≤25
+                    If 调度给的机台号 ?= 1 or 调度给的机台号 ?= 2 or 调度给的机台号 ?= 8 or 调度给的机台号 ?= 14 or 调度给的机台号 ?= 16 or 调度给的机台号 ?= 18 or 调度给的机台号 ?= 12 or 调度给的机台号 ?= 20 or 调度给的机台号 ?= 22 or 调度给的机台号 ?= 24
+                        MoveJ
+                            punce_1
+                    ElseIf 调度给的机台号 ?= 4
+                        MoveJ
+                            punce_1
+                            编带机344拍照回收过度点机台号4
+                    ElseIf 调度给的机台号 ?= 10 or 调度给的机台号 ?= 6
+                        MoveJ
+                            punce_1
+                            编带机346机台号10拍照回收过度点
+                    ElseIf 调度给的机台号 ?= 11 or 调度给的机台号 ?= 13 or 调度给的机台号 ?= 15 or 调度给的机台号 ?= 17 or 调度给的机台号 ?= 3 or 调度给的机台号 ?= 7 or 调度给的机台号 ?= 19 or 调度给的机台号 ?= 21 or 调度给的机台号 ?= 25
+                        MoveJ
+                            punce_2
+                    ElseIf 调度给的机台号 ?= 5 or 调度给的机台号 ?= 9
+                        MoveJ
+                            punce_2
+                            编带机645机台号5拍照回收过度点
+                调用 相机拍照
+                调用 编带机放料检测
+                If 编带机满杯位检测 ?= 0
+                    调用 AGV取料
+                    '调用 点位管理'
+                    调用 编带机放料
+                If 编带机空杯位检测 ?= 1
+                    If digital_in[0] ?= 1
+                        调用 AGV放料
+                    ElseIf digital_in[0] ?= 0
+                        编带机空杯位检测:=0
+                        空杯数量计数:=空杯数量计数-1
+                MoveJ
+                    原点
+                设置 MODBUS_WorkDone=1
+                开关 Exp: MODBUS_抓放顺序
+                    情况 1
+                        设置 MODBUS_rack1_finish=1
+                        设置 MODBUS_任务执行状态=1
+                        设置 任务状态=999
+                    情况 2
+                        设置 MODBUS_rack2_finish=1
+                        设置 MODBUS_任务执行状态=1
+                        设置 任务状态=999
+                    情况 3
+                        设置 MODBUS_rack3_finish=1
+                        设置 MODBUS_任务执行状态=1
+                        设置 任务状态=999
+                    情况 4
+                        设置 MODBUS_rack4_finish=1
+                        设置 MODBUS_任务执行状态=1
+                        设置 任务状态=999
+                    情况 5
+                        设置 MODBUS_rack5_finish=1
+                        设置 MODBUS_任务执行状态=1
+                        设置 任务状态=999
+                    情况 6
+                        设置 MODBUS_rack6_finish=1
+                        设置 MODBUS_任务执行状态=1
+                        设置 任务状态=999
+            情况 6
+                MoveJ
+                    原点
+                If 调度给的机台号≠100
+                    弹出窗口: 停车位与工作任务冲突
+                调用 点位管理
+                If 第一次抓取杯号记忆 ?= 1 or 第二次抓取杯号记忆 ?= 1 or 第三次抓取杯号记忆 ?= 1 or 第四次抓取杯号记忆 ?= 1 or 第五次抓取杯号记忆 ?= 1 or 第六次抓取杯号记忆 ?= 1
+                    循环 空杯数量计数≠0
+                        料架1空杯回收
+                            If 第一次抓取杯号记忆 ?= 1
+                                调度给的agv上抓取点位:=1
+                                调用 AGV取料
+                                MoveJ
+                                    punce_1
+                                    路点_11
+                                    脚本: open.script
+                                    空杯数量计数:=空杯数量计数-1
+                                    等待 : 2.0s
+                                    punce_1
+                                    原点
+                                调度给的agv上抓取点位:=0
+                                第一次抓取杯号记忆:=0
+                                等待 : 0.5s
+                        料架2空杯回收
+                            If 第二次抓取杯号记忆 ?= 1
+                                调度给的agv上抓取点位:=2
+                                调用 AGV取料
+                                MoveJ
+                                    punce_1
+                                    路点_11
+                                    脚本: open.script
+                                    空杯数量计数:=空杯数量计数-1
+                                    等待 : 2.0s
+                                    punce_1
+                                    原点
+                                调度给的agv上抓取点位:=0
+                                第一次抓取杯号记忆:=0
+                                等待 : 0.5s
+                        料架3空杯回收
+                            If 第三次抓取杯号记忆 ?= 1
+                                调度给的agv上抓取点位:=3
+                                调用 AGV取料
+                                MoveJ
+                                    punce_1
+                                    路点_13
+                                    脚本: open.script
+                                    空杯数量计数:=空杯数量计数-1
+                                    等待 : 2.0s
+                                    punce_1
+                                    原点
+                                调度给的agv上抓取点位:=0
+                                第一次抓取杯号记忆:=0
+                                等待 : 0.5s
+                        料架4空杯回收
+                            If 第四次抓取杯号记忆 ?= 1
+                                调度给的agv上抓取点位:=4
+                                调用 AGV取料
+                                MoveJ
+                                    punce_1
+                                    路点_13
+                                    脚本: open.script
+                                    空杯数量计数:=空杯数量计数-1
+                                    等待 : 2.0s
+                                    punce_1
+                                    原点
+                                调度给的agv上抓取点位:=0
+                                第一次抓取杯号记忆:=0
+                                等待 : 0.5s
+                        料架5空杯回收
+                            If 第五次抓取杯号记忆 ?= 1
+                                调度给的agv上抓取点位:=5
+                                调用 AGV取料
+                                MoveJ
+                                    punce_1
+                                    路点_13
+                                    路点_1
+                                    脚本: open.script
+                                    空杯数量计数:=空杯数量计数-1
+                                    等待 : 2.0s
+                                    punce_1
+                                    原点
+                                调度给的agv上抓取点位:=0
+                                第一次抓取杯号记忆:=0
+                                等待 : 0.5s
+                        料架6空杯回收
+                            If 第六次抓取杯号记忆 ?= 1
+                                调度给的agv上抓取点位:=6
+                                调用 AGV取料
+                                MoveJ
+                                    punce_1
+                                    路点_13
+                                    脚本: open.script
+                                    空杯数量计数:=空杯数量计数-1
+                                    等待 : 2.0s
+                                    punce_1
+                                    原点
+                                调度给的agv上抓取点位:=0
+                                第一次抓取杯号记忆:=0
+                                等待 : 0.5s
+                设置 MODBUS_任务执行状态=1
+                设置 MODBUS_WorkDone=1
+                设置 任务状态=999
+                空杯数量计数:=0
+                调用 料架杯号记忆初始化
+            默认情况
+                等待 : 0.01s
+                弹出窗口: 任务类型异常,请检查
+        'MoveJ'
+    '线程'
+    点位管理
+        'AGV上点位'
+        If  False 
+            MoveJ
+                AGV点位1
+                AGV点位2
+                AGV点位3
+                AGV点位4
+                AGV点位5
+                AGV点位6
+        '风干机点位'
+        If  False 
+            MoveJ
+                '4X4'
+                风干机点位1_1
+                风干机点位1_2
+                风干机点位1_3
+                风干机点位1_4
+                '4X3'
+                风干机点位2_1
+                风干机点位2_2
+                风干机点位2_3
+                风干机点位2_4
+        '编带机点位'
+        If  False 
+            MoveJ
+                编带机647满杯位机台号14
+                编带机647空杯位机台号14
+                编带机334满杯位机台号15
+                编带机334空杯位机台号15
+                编带机333满杯位机台号16
+                编带机333空杯位机台号16
+                编带机340满杯位机台号17
+                编带机340空杯位机台号17
+                编带机325满杯位机台号18
+                编带机325空杯位机台号18
+                编带机295满杯位机台号11
+                编带机295空杯位机台号11
+                编带机317满杯位机台号12
+                编带机317空杯位机台号12
+                编带机310满杯位机台号13
+                编带机310空杯位机台号13
+                编带机346满杯位机台号10
+                编带机346空杯位机台号10
+                编带机338满杯位机台号7
+                编带机338空杯位机台号7
+                编带机344满杯位机台号4
+                编带机344空杯位机台号4
+                编带机644满杯位机台号6
+                编带机644空杯位机台号6
+                编带机645满杯位机台号5
+                编带机645空杯位机台号5
+                编带机646满杯位机台号9
+                编带机646空杯位机台号9
+                编带机345满杯位机台号20
+                编带机345空杯位机台号20
+        开关 Exp: 调度给的机台号
+            情况 1
+                no_col:=4
+                no_row:=4
+                风干机抓取点位计数:=(调度给的抓取点位-1)
+                config_pose_var:=pallet(风干机点位1_1_p,风干机点位1_2_p,风干机点位1_3_p,风干机点位1_4_p,风干机抓取点位计数)
+            情况 2
+                no_col:=3
+                no_row:=4
+                风干机点位:=(调度给的抓取点位-16)
+                风干机抓取点位计数:=(风干机点位-1)
+                config_pose_var:=pallet(风干机点位2_1_p,风干机点位2_2_p,风干机点位2_3_p,风干机点位2_4_p,风干机抓取点位计数)
+            情况 3
+                config_pose_var:=mbjth
+                config_pose_var_2:=mbjth
+            情况 4
+                config_pose_var:=编带机344满杯位机台号4_p
+                config_pose_var_2:=编带机344空杯位机台号4_p
+            情况 5
+                config_pose_var:=编带机645满杯位机台号5_p
+                config_pose_var_2:=编带机645空杯位机台号5_p
+            情况 6
+                config_pose_var:=编带机644满杯位机台号6_p
+                config_pose_var_2:=编带机644空杯位机台号6_p
+            情况 7
+                config_pose_var:=编带机338满杯位机台号7_p
+                config_pose_var_2:=编带机338空杯位机台号7_p
+            情况 9
+                config_pose_var:=编带机646满杯位机台号9_p
+                config_pose_var_2:=编带机646空杯位机台号9_p
+            情况 10
+                config_pose_var:=编带机346满杯位机台号10_p
+                config_pose_var_2:=编带机346空杯位机台号10_p
+            情况 11
+                config_pose_var:=编带机295满杯位机台号11_p
+                config_pose_var_2:=编带机295空杯位机台号11_p
+            情况 12
+                config_pose_var:=编带机317满杯位机台号12_p
+                config_pose_var_2:=编带机317空杯位机台号12_p
+            情况 13
+                config_pose_var:=编带机310满杯位机台号13_p
+                config_pose_var_2:=编带机310空杯位机台号13_p
+            情况 14
+                config_pose_var:=编带机647满杯位机台号14_p
+                config_pose_var_2:=编带机647空杯位机台号14_p
+            情况 15
+                config_pose_var:=编带机334满杯位机台号15_p
+                config_pose_var_2:=编带机334空杯位机台号15_p
+            情况 16
+                config_pose_var:=编带机333满杯位机台号16_p
+                config_pose_var_2:=编带机333空杯位机台号16_p
+            情况 17
+                config_pose_var:=编带机340满杯位机台号17_p
+                config_pose_var_2:=编带机340空杯位机台号17_p
+            情况 18
+                config_pose_var:=编带机325满杯位机台号18_p
+                config_pose_var_2:=编带机325空杯位机台号18_p
+            情况 20
+                config_pose_var:=编带机345满杯位机台号20_p
+                config_pose_var_2:=编带机345空杯位机台号20_p
+    料架杯号记忆初始化
+        第一次抓取杯号记忆:=0
+        第二次抓取杯号记忆:=0
+        第三次抓取杯号记忆:=0
+        第四次抓取杯号记忆:=0
+        第五次抓取杯号记忆:=0
+        第六次抓取杯号记忆:=0
+        编带机满杯位检测:=0
+        编带机空杯位检测:=0
+    AGV放料
+        开关 Exp: MODBUS_抓放顺序
+            情况 1
+                config_pose_var:=AGV点位1_p
+                第一次抓取杯号记忆:=1
+            情况 2
+                config_pose_var:=AGV点位2_p
+                第二次抓取杯号记忆:=1
+            情况 3
+                config_pose_var:=AGV点位3_p
+                第三次抓取杯号记忆:=1
+            情况 4
+                config_pose_var:=AGV点位4_p
+                第四次抓取杯号记忆:=1
+            情况 5
+                config_pose_var:=AGV点位5_p
+                第五次抓取杯号记忆:=1
+            情况 6
+                config_pose_var:=AGV点位6_p
+                第六次抓取杯号记忆:=1
+            默认情况
+                弹出窗口: 异常
+        偏移 位姿: config_pose_var_1(偏移自 'config_pose_var')
+        MoveJ
+            原点
+        If (4≤MODBUS_抓放顺序≤6)
+            MoveJ
+                路点_3
+        ElseIf MODBUS_抓放顺序 ?= 1
+            MoveJ
+                路点_7
+        ElseIf MODBUS_抓放顺序 ?= 2
+            MoveJ
+                '路点_8'
+                路点_9
+            MoveL
+                路点_5
+        ElseIf MODBUS_抓放顺序 ?= 3
+            MoveJ
+                路点_10
+        MoveL
+            config_pose_var_1
+            config_pose_var
+            脚本: open.script
+            等待 : 1.5s
+            config_pose_var_1
+            等待  DI[0]=低
+        If (4≤MODBUS_抓放顺序≤6)
+            MoveL
+                路点_3
+        ElseIf MODBUS_抓放顺序 ?= 1
+            MoveL
+                路点_7
+        ElseIf MODBUS_抓放顺序 ?= 2
+            MoveL
+                路点_5
+            MoveL
+                路点_9
+                '路点_8'
+        ElseIf MODBUS_抓放顺序 ?= 3
+            MoveL
+                路点_10
+        MoveJ
+            'home'
+            原点
+    AGV取料
+        脚本: open.script
+        开关 Exp: 调度给的agv上抓取点位
+            情况 1
+                config_pose_var:=AGV点位1_p
+                第一次抓取杯号记忆:=0
+            情况 2
+                config_pose_var:=AGV点位2_p
+                第二次抓取杯号记忆:=0
+            情况 3
+                config_pose_var:=AGV点位3_p
+                第三次抓取杯号记忆:=0
+            情况 4
+                config_pose_var:=AGV点位4_p
+                第四次抓取杯号记忆:=0
+            情况 5
+                config_pose_var:=AGV点位5_p
+                第五次抓取杯号记忆:=0
+            情况 6
+                config_pose_var:=AGV点位6_p
+                第六次抓取杯号记忆:=0
+        偏移 位姿: config_pose_var_1(偏移自 'config_pose_var')
+        MoveJ
+            原点
+            If (4≤调度给的agv上抓取点位≤6)
+                MoveJ
+                    路点_4
+            ElseIf 调度给的agv上抓取点位 ?= 1
+                MoveJ
+                    路点_7
+            ElseIf 调度给的agv上抓取点位 ?= 2
+                MoveJ
+                    '路点_8'
+                    路点_9
+            ElseIf 调度给的agv上抓取点位 ?= 3
+                MoveJ
+                    路点_10
+        MoveL
+            config_pose_var_1
+            config_pose_var
+            等待 : 0.5s
+            If digital_in[0] ?= 0 and MODBUS_AGV_停车点位 ?= 1004
+                脚本: open.script
+            ElseIf digital_in[0] ?= 1 and MODBUS_AGV_停车点位 ?= 1004
+                脚本: close.script
+            If digital_in[0] ?= 0 and MODBUS_AGV_停车点位≠1004
+                AGV取料为空:=1
+                弹出窗口: 料杯检测失败
+                等待  DI[0]=高
+                AGV取料为空:=0
+                脚本: close.script
+            ElseIf digital_in[0] ?= 1 and MODBUS_AGV_停车点位≠1004
+                脚本: close.script
+            等待 : 1.5s
+            config_pose_var_1
+        If 调度给的agv上抓取点位 ?= 3
+            MoveL
+                路点_10
+        ElseIf 调度给的agv上抓取点位 ?= 2
+            MoveL
+                路点_9
+                '路点_8'
+        ElseIf 调度给的agv上抓取点位 ?= 1
+            MoveL
+                路点_7
+        ElseIf 4≤调度给的agv上抓取点位≤6
+            MoveL
+                路点_12
+        MoveJ
+            原点
+    风干机取料
+        config_pose_var:=cnc_pose_transformation(config_pose_var)
+        pick_dry_x:=config_pose_var
+        偏移 位姿: pick_dry_x上方(偏移自 'pick_dry_x')
+        MoveL
+            pick_dry_x上方
+            pick_dry_x
+            If digital_in[0] ?= 0
+                风干机取料为空:=1
+                弹出窗口: 网杯物料检测失败
+                等待  DI[0]=高
+                风干机取料为空:=0
+                等待 : 3.0s
+                脚本: close.script
+                等待 : 1.0s
+            ElseIf digital_in[0] ?= 1
+                脚本: close.script
+                等待 : 1.0s
+            pick_dry_x上方
+        MoveJ
+            路点_2
+        MoveJ
+            home
+            原点
+    初始化信号
+        设置 MODBUS_rack1_finish=0
+        设置 MODBUS_rack2_finish=0
+        设置 MODBUS_rack3_finish=0
+        设置 MODBUS_rack4_finish=0
+        设置 MODBUS_rack5_finish=0
+        设置 MODBUS_rack6_finish=0
+        设置 MODBUS_任务执行状态=0
+    编带机放料
+        'config_pose_var:=cnc_pose_transformation(config_pose_var)'
+        'config_pose_var_2:=cnc_pose_transformation(config_pose_var_2)'
+        '偏移 位姿: config_pose_var_1(偏移自 'config_pose_var')'
+        '偏移 位姿: config_pose_var_3(偏移自 'config_pose_var_2')'
+        'MoveJ'
+        If 3≤调度给的机台号≤25
+            If 调度给的机台号 ?= 1 or 调度给的机台号 ?= 2 or 调度给的机台号 ?= 8 or 调度给的机台号 ?= 14 or 调度给的机台号 ?= 16 or 调度给的机台号 ?= 18 or 调度给的机台号 ?= 12 or 调度给的机台号 ?= 20 or 调度给的机台号 ?= 22 or 调度给的机台号 ?= 24
+                MoveJ
+                    punce_1
+            ElseIf 调度给的机台号 ?= 4
+                MoveJ
+                    punce_1
+                    编带机344拍照回收过度点机台号4
+            ElseIf 调度给的机台号 ?= 10 or 调度给的机台号 ?= 6
+                MoveJ
+                    punce_1
+                    编带机346机台号10拍照回收过度点
+            ElseIf 调度给的机台号 ?= 11 or 调度给的机台号 ?= 13 or 调度给的机台号 ?= 15 or 调度给的机台号 ?= 17 or 调度给的机台号 ?= 3 or 调度给的机台号 ?= 7 or 调度给的机台号 ?= 19 or 调度给的机台号 ?= 21 or 调度给的机台号 ?= 25
+                MoveJ
+                    punce_2
+            ElseIf 调度给的机台号 ?= 5 or 调度给的机台号 ?= 9
+                MoveJ
+                    punce_2
+                    编带机645机台号5拍照回收过度点
+        MoveL
+            config_pose_var_9
+            config_pose_var_7
+            脚本: open.script
+            等待 : 2.0s
+            config_pose_var_9
+        If 编带机空杯位检测 ?= 1
+            MoveL
+                config_pose_var_10
+                config_pose_var_8
+                等待 : 0.5s
+                If digital_in[0] ?= 1
+                    脚本: close.script
+                    等待 : 2.0s
+                    config_pose_var_10
+                ElseIf digital_in[0] ?= 0
+                    config_pose_var_10
+        If 3≤调度给的机台号≤25
+            If 调度给的机台号 ?= 1 or 调度给的机台号 ?= 2 or 调度给的机台号 ?= 8 or 调度给的机台号 ?= 14 or 调度给的机台号 ?= 16 or 调度给的机台号 ?= 18 or 调度给的机台号 ?= 12 or 调度给的机台号 ?= 20 or 调度给的机台号 ?= 22 or 调度给的机台号 ?= 24
+                MoveJ
+                    punce_1
+            ElseIf 调度给的机台号 ?= 4
+                MoveJ
+                    编带机344拍照回收过度点机台号4
+                    punce_1
+            ElseIf 调度给的机台号 ?= 10 or 调度给的机台号 ?= 6
+                MoveJ
+                    编带机346机台号10拍照回收过度点
+                    punce_1
+            ElseIf 调度给的机台号 ?= 11 or 调度给的机台号 ?= 13 or 调度给的机台号 ?= 15 or 调度给的机台号 ?= 17 or 调度给的机台号 ?= 3 or 调度给的机台号 ?= 7 or 调度给的机台号 ?= 19 or 调度给的机台号 ?= 21 or 调度给的机台号 ?= 25
+                MoveJ
+                    punce_2
+            ElseIf 调度给的机台号 ?= 5 or 调度给的机台号 ?= 9
+                MoveJ
+                    编带机645机台号5拍照回收过度点
+                    punce_2
+        'MoveJ'
+    编带机放料检测
+        脚本: open.script
+        '满杯放置位'
+        config_pose_var:=cnc_pose_transformation(config_pose_var)
+        config_pose_var_7:=config_pose_var
+        '空杯放置位'
+        config_pose_var_2:=cnc_pose_transformation(config_pose_var_2)
+        config_pose_var_8:=config_pose_var_2
+        '满杯放置位上方'
+        偏移 位姿: config_pose_var_1(偏移自 'config_pose_var')
+        config_pose_var_9:=config_pose_var_1
+        '空杯放置位上方'
+        偏移 位姿: config_pose_var_3(偏移自 'config_pose_var_2')
+        config_pose_var_10:=config_pose_var_3
+        MoveL
+            config_pose_var_1
+            config_pose_var
+            等待 : 0.5s
+        If digital_in[0] ?= 1
+            编带机满杯位检测:=1
+            弹出窗口: 请清空物料杯,并将空杯放在对应位置
+            '暂停'
+            等待  DI[0]=低
+            编带机满杯位检测:=0
+            MoveL
+                config_pose_var_1
+        ElseIf digital_in[0] ?= 0
+            MoveL
+                config_pose_var_1
+                编带机满杯位检测:=0
+        If 调度给的机台号≠72 or 调度给的机台号≠73
+            MoveL
+                config_pose_var_3
+                config_pose_var_2
+                等待 : 0.5s
+            If digital_in[0] ?= 1
+                编带机空杯位检测:=1
+                空杯数量计数:=空杯数量计数+1
+            ElseIf digital_in[0] ?= 0
+                编带机空杯位检测:=0
+        MoveL
+            config_pose_var_3
+        If 3≤调度给的机台号≤25
+            If 调度给的机台号 ?= 1 or 调度给的机台号 ?= 2 or 调度给的机台号 ?= 4 or 调度给的机台号 ?= 8 or 调度给的机台号 ?= 14 or 调度给的机台号 ?= 16 or 调度给的机台号 ?= 18 or 调度给的机台号 ?= 12 or 调度给的机台号 ?= 20 or 调度给的机台号 ?= 22 or 调度给的机台号 ?= 24
+                MoveJ
+                    punce_1
+            ElseIf 调度给的机台号 ?= 4
+                MoveJ
+                    编带机344拍照回收过度点机台号4
+                    punce_1
+            ElseIf 调度给的机台号 ?= 10 or 调度给的机台号 ?= 6
+                MoveJ
+                    编带机346机台号10拍照回收过度点
+                    punce_1
+            ElseIf 调度给的机台号 ?= 11 or 调度给的机台号 ?= 13 or 调度给的机台号 ?= 15 or 调度给的机台号 ?= 17 or 调度给的机台号 ?= 3 or 调度给的机台号 ?= 7 or 调度给的机台号 ?= 19 or 调度给的机台号 ?= 21 or 调度给的机台号 ?= 25
+                MoveJ
+                    punce_2
+            ElseIf 调度给的机台号 ?= 5 or 调度给的机台号 ?= 9
+                MoveJ
+                    编带机645机台号5拍照回收过度点
+                    punce_2
+        MoveJ
+            原点
+    相机拍照
+        station_number:=MODBUS_机台号
+        AetherVision_Sentinel()
+    线程
+        If 机械手暂停 ?= 0 and config_out[0] ?= 1 and config_out[1] ?= 1
+            设置 绿灯=高
+            设置 黄灯=低
+            设置 红灯=低
+        If 机械手暂停 ?= 1 and config_out[0] ?= 1 and config_out[1] ?= 1
+            设置 绿灯=低
+            设置 黄灯=高
+            设置 红灯=低
+        ElseIf config_out[1] ?= 0 and config_out[0] ?= 0
+            设置 绿灯=低
+            设置 黄灯=低
+            设置 红灯=高
+        If 编带机满杯位检测 ?= 1
+            设置 绿灯=低
+            设置 黄灯=高
+            设置 红灯=低
+            循环 编带机满杯位检测 ?= 1
+                设置 蜂鸣器=高 : 脉冲0.5s
+                等待 : 1.0s
+        ElseIf 编带机满杯位检测 ?= 0
+            设置 绿灯=高
+            设置 黄灯=低
+            设置 红灯=低
+        If (MODBUS_AGV_停车点位 ?= 5 or MODBUS_AGV_停车点位 ?= 6) and 风干机取料为空 ?= 1
+            设置 绿灯=低
+            设置 黄灯=高
+            设置 红灯=低
+            循环 风干机取料为空 ?= 1
+                设置 蜂鸣器=高 : 脉冲0.5s
+                等待 : 1.0s
+            等待  风干机取料为空 ?= 0
+            设置 绿灯=高
+            设置 黄灯=低
+            设置 红灯=低
+        If AGV取料为空 ?= 1 and MODBUS_AGV_停车点位≠1004
+            设置 绿灯=低
+            设置 黄灯=高
+            设置 红灯=低
+            循环 AGV取料为空 ?= 1
+                设置 蜂鸣器=高 : 脉冲0.5s
+                等待 : 1.0s
+            等待  AGV取料为空 ?= 0
+            设置 绿灯=高
+            设置 黄灯=低
+            设置 红灯=低

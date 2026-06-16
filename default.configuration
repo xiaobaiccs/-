@@ -1,0 +1,296 @@
+<ConfigurationSettings robotType="6206" toolType="1" robotTypeName="CS66" robotSN="01262216A10001" savedTime="2026-01-15 20:28:12">
+  <versionInfo>
+    <lastSavedVersion project="RT ROBOT" major="2" minor="14" bugfix="5" commitHashInfo="fbbe172" additionalInfo="" buildDate="2025-10-10 03:00:13"/>
+    <createdVersion project="RT ROBOT" major="2" minor="14" bugfix="2" commitHashInfo="dfd5720" additionalInfo="" buildDate="2025-07-04 03:17:18"/>
+  </versionInfo>
+  <ToolIoConfig enabled="false" baudRate="BAUD_115200" parity="NONE" stopBits="ONE" usageMode="SCRIPT" modbusRTUMode="false" rxIdleChars="1.5" txIdleChars="3.5" toolAnalogInputDomain="0" toolAnalogOutputDomain="0" toolAnalogWorkMode="3" toolDigitalWorkMode="0" toolOutputVoltage="TOOL_VOLTAGE_0V">
+    <digitalIO index="0" enabled="false" output="false" outputMode="0"/>
+    <digitalIO index="1" enabled="false" output="false" outputMode="0"/>
+    <digitalIO index="2" enabled="false" output="false" outputMode="0"/>
+    <digitalIO index="3" enabled="false" output="false" outputMode="0"/>
+  </ToolIoConfig>
+  <ControlConfig/>
+  <ToolsManager Active="439d2c95-2f69-40b7-bd22-02fd6b06a8aa">
+    <TcpTool name="TCP" uuid="439d2c95-2f69-40b7-bd22-02fd6b06a8aa">
+      <ToolShape value="0.0, 0.0, 0.0, 0.0, 0.0, 0.0"/>
+    </TcpTool>
+    <TcpTool name="TCP_1" uuid="d1895585-6323-4d7a-bf3d-e703e1e75bfe">
+      <ToolShape value="-183.75184984962422, -45.98018102504648, 122.3208985382172, 3.120724674486368, -0.0443947566181397, -1.6021154384900556"/>
+    </TcpTool>
+  </ToolsManager>
+  <StartupConfigsManager>
+    <config taskName="demo.task" taskPath="" needAutoLoad="false" nameOfIoToAutoRunTask="" triggerValueToRunTask="false" nameOfIoToInit="" triggerValueToInit="false"/>
+  </StartupConfigsManager>
+  <PeriodicPulseConfigManger/>
+  <PayloadConfigManager Active="b89bca2c-d230-4ad3-8000-6f02b577cd37">
+    <PayloadConfig name="负载" uuid="b89bca2c-d230-4ad3-8000-6f02b577cd37" Mass="2.5" InertiaBox="true" CoG="0.0, 0.0, 30.0" InertiaMatrix="0.006083333333333335, 0.0, 0.0, 0.0, 0.006083333333333335, 0.0, 0.0, 0.0, 0.011125000000000003"/>
+  </PayloadConfigManager>
+  <ModbusManager>
+    <ModbusSlave name="ModbusSlave_1" ip="0.0.0.0" sequentialMode="false">
+      <ModbusSignal name="MODBUS_AGV_停车点位" type="2" slaveAddress="1" updateFrequency="25" signalAddress="257" modificationChoice="0" preserveStateAtProgramStop="true" setLowAtProgramStop="false" programStateMode="false" inputAction="NONE"/>
+      <ModbusSignal name="任务状态" type="3" slaveAddress="1" updateFrequency="25" signalAddress="256" modificationChoice="0" preserveStateAtProgramStop="true" setLowAtProgramStop="false" programStateMode="false" inputAction="NONE"/>
+      <ModbusSignal name="MODBUS_目标地址" type="3" slaveAddress="1" updateFrequency="25" signalAddress="258" modificationChoice="0" preserveStateAtProgramStop="true" setLowAtProgramStop="false" programStateMode="false" inputAction="NONE"/>
+      <ModbusSignal name="MODBUS_抓取次数" type="2" slaveAddress="1" updateFrequency="25" signalAddress="261" modificationChoice="0" preserveStateAtProgramStop="true" setLowAtProgramStop="false" programStateMode="false" inputAction="NONE"/>
+      <ModbusSignal name="MODBUS_PickPoint" type="2" slaveAddress="1" updateFrequency="25" signalAddress="262" modificationChoice="0" preserveStateAtProgramStop="true" setLowAtProgramStop="false" programStateMode="false" inputAction="NONE"/>
+      <ModbusSignal name="MODBUS_抓放顺序" type="2" slaveAddress="1" updateFrequency="25" signalAddress="263" modificationChoice="0" preserveStateAtProgramStop="true" setLowAtProgramStop="false" programStateMode="false" inputAction="NONE"/>
+      <ModbusSignal name="MODBUS_Start" type="2" slaveAddress="1" updateFrequency="25" signalAddress="264" modificationChoice="0" preserveStateAtProgramStop="true" setLowAtProgramStop="false" programStateMode="false" inputAction="NONE"/>
+      <ModbusSignal name="MODBUS_WorkDone" type="3" slaveAddress="1" updateFrequency="25" signalAddress="265" modificationChoice="0" preserveStateAtProgramStop="true" setLowAtProgramStop="false" programStateMode="false" inputAction="NONE"/>
+      <ModbusSignal name="MODBUS_rack1_finish" type="3" slaveAddress="1" updateFrequency="25" signalAddress="266" modificationChoice="0" preserveStateAtProgramStop="true" setLowAtProgramStop="false" programStateMode="false" inputAction="NONE"/>
+      <ModbusSignal name="MODBUS_rack2_finish" type="3" slaveAddress="1" updateFrequency="25" signalAddress="267" modificationChoice="0" preserveStateAtProgramStop="true" setLowAtProgramStop="false" programStateMode="false" inputAction="NONE"/>
+      <ModbusSignal name="MODBUS_rack3_finish" type="3" slaveAddress="1" updateFrequency="25" signalAddress="268" modificationChoice="0" preserveStateAtProgramStop="true" setLowAtProgramStop="false" programStateMode="false" inputAction="NONE"/>
+      <ModbusSignal name="MODBUS_rack4_finish" type="3" slaveAddress="1" updateFrequency="25" signalAddress="269" modificationChoice="0" preserveStateAtProgramStop="true" setLowAtProgramStop="false" programStateMode="false" inputAction="NONE"/>
+      <ModbusSignal name="MODBUS_rack5_finish" type="3" slaveAddress="1" updateFrequency="25" signalAddress="270" modificationChoice="0" preserveStateAtProgramStop="true" setLowAtProgramStop="false" programStateMode="false" inputAction="NONE"/>
+      <ModbusSignal name="MODBUS_rack6_finish" type="3" slaveAddress="1" updateFrequency="25" signalAddress="271" modificationChoice="0" preserveStateAtProgramStop="true" setLowAtProgramStop="false" programStateMode="false" inputAction="NONE"/>
+      <ModbusSignal name="任务下发完成" type="2" slaveAddress="1" updateFrequency="25" signalAddress="259" modificationChoice="0" preserveStateAtProgramStop="true" setLowAtProgramStop="false" programStateMode="false" inputAction="NONE"/>
+      <ModbusSignal name="任务执行状态" type="3" slaveAddress="1" updateFrequency="25" signalAddress="260" modificationChoice="0" preserveStateAtProgramStop="true" setLowAtProgramStop="false" programStateMode="false" inputAction="NONE"/>
+      <ModbusSignal name="MODBUS_机台号" type="2" slaveAddress="1" updateFrequency="25" signalAddress="272" modificationChoice="0" preserveStateAtProgramStop="true" setLowAtProgramStop="false" programStateMode="false" inputAction="NONE"/>
+      <ModbusSignal name="MODBUS_TaskType" type="2" slaveAddress="1" updateFrequency="25" signalAddress="273" modificationChoice="0" preserveStateAtProgramStop="true" setLowAtProgramStop="false" programStateMode="false" inputAction="NONE"/>
+    </ModbusSlave>
+    <ModbusSlave name="ModbusSlave" ip="192.168.100.200" sequentialMode="false">
+      <ModbusSignal name="目标地址" type="3" slaveAddress="0" updateFrequency="10" signalAddress="108" modificationChoice="0" preserveStateAtProgramStop="true" setLowAtProgramStop="false" programStateMode="false" inputAction="NONE"/>
+      <ModbusSignal name="运行状态" type="3" slaveAddress="0" updateFrequency="25" signalAddress="15" modificationChoice="0" preserveStateAtProgramStop="true" setLowAtProgramStop="false" programStateMode="false" inputAction="NONE"/>
+      <ModbusSignal name="当前地址" type="3" slaveAddress="0" updateFrequency="25" signalAddress="28" modificationChoice="0" preserveStateAtProgramStop="true" setLowAtProgramStop="false" programStateMode="false" inputAction="NONE"/>
+    </ModbusSlave>
+  </ModbusManager>
+  <IOConfig>
+    <preserveSignalAtProgramStop value="true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true"/>
+    <setSignalLow value="false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false"/>
+    <ProgramStateMode value="false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false"/>
+    <DigitalInputNames value=", , , , , , , "/>
+    <DigitalOutputNames value=", , , , , , , "/>
+    <ToolDigitalInputNames value=", , , "/>
+    <ToolDigitalOutputNames value=", , , "/>
+    <ToolAnalogInputNames value=""/>
+    <ToolAnalogOutputNames value=""/>
+    <AnalogInputNames value=", "/>
+    <AnalogOutputNames value=", "/>
+    <ConfigurableInputNames value=", , , , , , , "/>
+    <ConfigurableOutputNames value=", , , , , , , "/>
+    <outputSignalOptions value="0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0"/>
+    <analogInputRange value="1, 1, 0"/>
+    <analogOutputDomain value="0, 0, 0"/>
+    <DigitalInputActions value="NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE"/>
+    <ToolDigitalInputActions value="NONE, NONE, NONE, NONE"/>
+    <ConfigurableInputActions value="NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE"/>
+    <GeneralPurposeBooleanRegisterInputNames value="PN_allowDrop_IN0, PN_Full_IN1, PN_Full_Lifted_In2, PN_airCylinder_Err_In3, PN_electclCyld_Err_IN4, , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , "/>
+    <GeneralPurposeBooleanRegisterOutputNames value="PN_DropPart_OK, PN_PickPart_OK, PN_safePosition, PN_allow_lift, PN_home, , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , "/>
+    <GeneralPurposeIntRegisterInputNames value=", , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , "/>
+    <GeneralPurposeIntRegisterOutputNames value="PN_告知PLC来料层数, , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , "/>
+    <GeneralPurposeFloatRegisterInputNames value=", , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , "/>
+    <GeneralPurposeFloatRegisterOutputNames value="PN_test0, PN_test1, PN_test2, , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , "/>
+    <GeneralPurposeBooleanRegisterInputActions value="NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE"/>
+    <GeneralPurposeBooleanRegisterOutputActions value="NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE"/>
+  </IOConfig>
+  <HomesManager Active="58eb09f7-03fd-4362-9640-1e266747be61">
+    <cn.elibot.robot.configuration.data.home.ZeroHomePosition name="零位" uuid="733a29ad-ac22-4c9f-8b8c-ab9b8efd5ee5">
+      <position value="0.0, -1.570796327, 0.0, -1.570796327, 1.570796327, 0.0"/>
+    </cn.elibot.robot.configuration.data.home.ZeroHomePosition>
+    <Home name="原点" uuid="58eb09f7-03fd-4362-9640-1e266747be61">
+      <position value="0.0, -0.7853981636025518, -2.1816615649929116, -1.570796327, 1.570796327, 0.0"/>
+    </Home>
+  </HomesManager>
+  <FramesManager>
+    <CameraFrame name="Ctrl_view_frame" isValid="true" isVariable="false" uuid="2bcba2ce-0b9b-4843-b285-fed3b858eda8">
+      <MountingAngle Base="0.0" Tilt="0.0"/>
+    </CameraFrame>
+    <RobotBaseFrame name="Ctrl_base_frame" isValid="true" isVariable="false" uuid="9f2b2bac-968d-4294-96a9-f4b99b83e4d7"/>
+    <ToolFrame name="Ctrl_tool_frame" isValid="true" isVariable="false" uuid="c43fffc4-a4e4-4c0e-9597-e73d1492e338"/>
+    <Frame name="浸泡1坐标系" isValid="true" isVariable="true" uuid="11d1ac9d-6cd9-4b95-825f-a66ba6ee2963">
+      <PlaneOriginPoint name="点" isValid="true" isVariable="false" uuid="3946d729-bf8b-405f-a415-d709d0cae5c7">
+        <ToolPose value="402.9985219921156, 16.44156748425452, 792.6070630014929, 3.1085231421847155, 0.0019820251727822734, -1.5391541557154462"/>
+        <JointsPose value="0.4908918823842729, -1.53243243943873, -0.8656733923457102, -2.343050519483605, 1.5872289907184987, 0.45898055211635536"/>
+      </PlaneOriginPoint>
+      <PlaneXAxisPoint name="点_1" isValid="true" isVariable="false" uuid="5126b95b-4b09-4a4a-b543-d6c8cb09e135">
+        <ToolPose value="489.93838138598477, 16.440178902856022, 792.6064304160973, 3.1085250748778592, 0.0019850037100889303, -1.5391559319952952"/>
+        <JointsPose value="0.40028982152403003, -1.7469880361992622, -0.6239056243705866, -2.3716281259240564, 1.584561315438532, 0.3684091962548179"/>
+      </PlaneXAxisPoint>
+      <PlaneYAxisPoint name="点_2" isValid="true" isVariable="false" uuid="039ddd6a-b2b0-4313-b597-be2d6e6df8de">
+        <ToolPose value="489.93665784019316, 164.40024496218277, 792.6073924095044, 3.1085268874898793, 0.0019856407375745543, -1.5391531355904777"/>
+        <JointsPose value="0.6690669202789833, -1.8228999420175385, -0.520294730294291, -2.394589573880368, 1.5920675272586808, 0.6371207791113707"/>
+      </PlaneYAxisPoint>
+      <Transform value="402.9985219921156, 16.44156748425452, 792.6070630014929, 6.501508802275909E-6, 7.27612627737243E-6, -1.597174653905158E-5"/>
+    </Frame>
+    <Frame name="坐标系" isValid="false" isVariable="true" uuid="a98df2ca-cdbd-42e7-8617-a7b89cd29675">
+      <PlaneOriginPoint name="点_3" isValid="false" isVariable="false" uuid="dce33c5c-b8b7-4e2b-b5ca-0dc357fe6e82">
+        <ToolPose value="0.0, 0.0, 0.0, 0.0, 0.0, 0.0"/>
+      </PlaneOriginPoint>
+      <PlaneXAxisPoint name="点_4" isValid="false" isVariable="false" uuid="735ea6a9-6c66-4f8a-b9b4-692dfe65dcf2">
+        <ToolPose value="0.0, 0.0, 0.0, 0.0, 0.0, 0.0"/>
+      </PlaneXAxisPoint>
+      <PlaneYAxisPoint name="点_5" isValid="false" isVariable="false" uuid="453322cf-dc33-4c28-9392-3d69c253be20">
+        <ToolPose value="0.0, 0.0, 0.0, 0.0, 0.0, 0.0"/>
+      </PlaneYAxisPoint>
+      <Transform value="0.0, 0.0, 0.0, 0.0, 0.0, 0.0"/>
+    </Frame>
+  </FramesManager>
+  <ConveyorConfig>
+    <Conveyor>
+      <id>0</id>
+      <enabled>false</enabled>
+      <encoderType>Undefined</encoderType>
+      <modeType>Undefined</modeType>
+      <aPin>8</aPin>
+      <bPin>8</bPin>
+      <modbusIO></modbusIO>
+      <conveyorType>Undefined</conveyorType>
+      <ticksPerMinute>0</ticksPerMinute>
+      <invertDirection>false</invertDirection>
+      <ticksPerRotation>0</ticksPerRotation>
+      <rotateTool>false</rotateTool>
+      <frame></frame>
+      <axis>X</axis>
+    </Conveyor>
+    <Conveyor>
+      <id>1</id>
+      <enabled>false</enabled>
+      <encoderType>Undefined</encoderType>
+      <modeType>Undefined</modeType>
+      <aPin>8</aPin>
+      <bPin>8</bPin>
+      <modbusIO></modbusIO>
+      <conveyorType>Undefined</conveyorType>
+      <ticksPerMinute>0</ticksPerMinute>
+      <invertDirection>false</invertDirection>
+      <ticksPerRotation>0</ticksPerRotation>
+      <rotateTool>false</rotateTool>
+      <frame></frame>
+      <axis>X</axis>
+    </Conveyor>
+  </ConveyorConfig>
+  <SafetyConfigurationSettings>
+[ThreePositionEnabling]
+allowManualHighSpeed = 1
+
+[NormalModeSafetyLimits]
+maxTcpSpeed = 1.5
+maxForce = 150.0
+maxElbowSpeed = 1.5
+maxElbowForce = 150.0
+maxStoppingDistance = 0.5
+maxStoppingTime = 0.4
+maxPower = 300.0
+maxMomentum = 25.0
+maxJointSpeed = [2.6179938779914944,2.6179938779914944,2.8623399732707004,3.9269908169872414,3.9269908169872414,3.9269908169872414]
+minJointPosition = [6.230825429619756,6.230825429619756,6.230825429619756,6.230825429619756,6.230825429619756,6.230825429619756]
+maxJointPosition = [0.05235987755983018,0.05235987755983018,0.05235987755983018,0.05235987755983018,0.05235987755983018,0.05235987755983018]
+minJointRevolutions = [-2,-2,-2,-2,-2,-2]
+maxJointRevolutions = [1,1,1,1,1,1]
+
+[ReducedModeSafetyLimits]
+maxTcpSpeed = 0.75
+maxForce = 120.0
+maxElbowSpeed = 0.75
+maxElbowForce = 120.0
+maxStoppingDistance = 0.3
+maxStoppingTime = 0.3
+maxPower = 200.0
+maxMomentum = 10.0
+maxJointSpeed = [2.2689280275926285,2.2689280275926285,2.5132741228718345,3.5779249665883754,3.5779249665883754,3.5779249665883754]
+minJointPosition = [6.230825429619756,6.230825429619756,6.230825429619756,6.230825429619756,6.230825429619756,6.230825429619756]
+maxJointPosition = [0.05235987755983018,0.05235987755983018,0.05235987755983018,0.05235987755983018,0.05235987755983018,0.05235987755983018]
+minJointRevolutions = [-2,-2,-2,-2,-2,-2]
+maxJointRevolutions = [1,1,1,1,1,1]
+
+[SafetyIOConfigurationInputs]
+emergencyStopInputA = 255
+emergencyStopInputB = 255
+reducedModeInputA = 255
+reducedModeInputB = 255
+safeguardStopResetInputA = 0
+safeguardStopResetInputB = 1
+threePositionEnablingInputA = 255
+threePositionEnablingInputB = 255
+operationalModeInputA = 255
+operationalModeInputB = 255
+automaticModeSafeguardStopInputA = 4
+automaticModeSafeguardStopInputB = 5
+automaticModeSafeguardStopResetInputA = 6
+automaticModeSafeguardStopResetInputB = 7
+
+[SafetyIOConfigurationOutputs]
+systemEmergencyStopOutputA = 0
+systemEmergencyStopOutputB = 1
+robotMovingOutputA = 4
+robotMovingOutputB = 5
+robotNotStoppingOutputA = 255
+robotNotStoppingOutputB = 255
+reducedModeOutputA = 6
+reducedModeOutputB = 7
+notReducedModeOutputA = 255
+notReducedModeOutputB = 255
+safetyHomeOutputA = 2
+safetyHomeOutputB = 3
+configOut0and1_OSSD = 0
+configOut2and3_OSSD = 0
+configOut4and5_OSSD = 0
+configOut6and7_OSSD = 0
+
+[MiscConfiguration]
+teachPendant = 1
+
+[SafetyHome]
+sourceHomeId = 58eb09f7-03fd-4362-9640-1e266747be61
+homePosition = [0.0,-0.7853981636025518,-2.1816615649929116,-1.570796327,1.570796327,0.0]
+
+[Safety Tool 0]
+name = \u5de5\u5177\u6cd5\u5170
+sourceToolId = 9f2b2bac-968d-4294-96a9-f4b99b83e3c8
+radius = 0.0
+toolPosition = [0.0,0.0,0.0]
+
+</SafetyConfigurationSettings>
+  <Extensions>
+    <Contribution OwnerID="cn.elibot.plugin.fieldbus.ethernetip" ID="cn.elibot.plugin.fieldbus.ethernetip.EthernetIPSettingServiceImpl" ConfigurationTitle="EtherNet/IP" Vendor="ELITE ROBOTS" Name="ELITECO: Fieldbus Plugin EthernetIP" ApiVersion="1.2.14.5" Version="1.2.14.5">
+      <dataModel>
+        <Primitive key="actionPLCIO" value="stop" type="java.lang.String"/>
+        <Primitive key="status" value="false" type="java.lang.Boolean"/>
+      </dataModel>
+    </Contribution>
+    <cn.elibot.plugin.fieldbus.ethernetip>
+      <dataModel>
+        <Primitive key="actionPLCIO" value="stop" type="java.lang.String"/>
+        <Primitive key="status" value="false" type="java.lang.Boolean"/>
+      </dataModel>
+    </cn.elibot.plugin.fieldbus.ethernetip>
+    <Contribution OwnerID="cn.elibot.plugin.fieldbus.profinet" ID="cn.elibot.plugin.fieldbus.profinet.ProfinetSettingServiceImpl" ConfigurationTitle="Profinet" Vendor="ELITE ROBOTS" Name="ELITECO: Fieldbus Plugin Profinet" ApiVersion="1.2.14.5" Version="1.2.14.5">
+      <dataModel>
+        <Primitive key="actionPLCREG2" value="stop" type="java.lang.String"/>
+        <Primitive key="actionPLCREG1" value="stop" type="java.lang.String"/>
+        <Primitive key="actionPLCIO" value="stop" type="java.lang.String"/>
+        <Primitive key="deviceName" value="elite-pnet1" type="java.lang.String"/>
+        <Primitive key="status" value="false" type="java.lang.Boolean"/>
+      </dataModel>
+    </Contribution>
+    <cn.elibot.plugin.fieldbus.profinet>
+      <dataModel>
+        <Primitive key="actionPLCREG2" value="stop" type="java.lang.String"/>
+        <Primitive key="actionPLCREG1" value="stop" type="java.lang.String"/>
+        <Primitive key="actionPLCIO" value="stop" type="java.lang.String"/>
+        <Primitive key="deviceName" value="elite-pnet1" type="java.lang.String"/>
+        <Primitive key="status" value="false" type="java.lang.Boolean"/>
+      </dataModel>
+    </cn.elibot.plugin.fieldbus.profinet>
+    <Contribution OwnerID="com.elite.plugin.SensoPart-Vision" ID="cn.elite.plugin.sensorpart.impl.inst.InstService" ConfigurationTitle="VISOR Robotic" Vendor="ELITE ROBOTS" Name="SensoPart-Vision" ApiVersion="" Version="1.2.4">
+      <dataModel>
+        <Primitive key="visorMac_0" value="00:19:6F:10:F9:5F" type="java.lang.String"/>
+        <Primitive key="Output" value="false" type="java.lang.Boolean"/>
+        <Primitive key="Retry" value="false" type="java.lang.Boolean"/>
+        <Primitive key="visorName_0" value="visor-752R1" type="java.lang.String"/>
+        <Primitive key="visorParamEnabled" value="true" type="java.lang.Boolean"/>
+        <Primitive key="visorIp_0" value="192.168.100.209" type="java.lang.String"/>
+        <Primitive key="RetryTimes" value="0" type="java.lang.Integer"/>
+      </dataModel>
+    </Contribution>
+    <com.elite.plugin.SensoPart-Vision>
+      <dataModel>
+        <Primitive key="visorMac_0" value="00:19:6F:10:F9:5F" type="java.lang.String"/>
+        <Primitive key="Output" value="false" type="java.lang.Boolean"/>
+        <Primitive key="Retry" value="false" type="java.lang.Boolean"/>
+        <Primitive key="visorName_0" value="visor-752R1" type="java.lang.String"/>
+        <Primitive key="visorParamEnabled" value="true" type="java.lang.Boolean"/>
+        <Primitive key="visorIp_0" value="192.168.100.209" type="java.lang.String"/>
+        <Primitive key="RetryTimes" value="0" type="java.lang.Integer"/>
+      </dataModel>
+    </com.elite.plugin.SensoPart-Vision>
+  </Extensions>
+</ConfigurationSettings>

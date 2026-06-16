@@ -1,0 +1,54 @@
+def pallet(p10,p20,p30,p40,curr_no):
+    # 输入当前码垛个数，第一到第四个点，其中p10-p20为row方向，p10-p40为col方向
+        # p10-----no_row---------p20
+    # |                       |
+    # |                       |
+    # no_col                |
+    # |                       |
+    # |                       |
+    # |                       |
+    #p40-----------------------p30
+    # global curr_no
+    global no_row
+    global no_col
+    
+    #curr_no = read_port_register(262)
+    #textmsg("当前抓取位置",curr_no)
+    # p10,p20,p30,p40基于base
+    # 码垛个数从0开始
+    # height为层高，可以是负数
+    # no_row：第一个方向的个数
+    # no_col: 第二个方向的个数
+    # no_layer: 高度方向个数
+    height = 0
+    #no_row = 4
+    #no_col = 4
+    no_layer = 1
+    user = [0,0,0,0,0,0]
+    p1 = p10.copy()
+    p2 = p20.copy()
+    p3 = p30.copy()
+    p4 = p40.copy()
+
+    p1_in_user = pose_trans(pose_inv(user),p1)
+    p2_in_user = pose_trans(pose_inv(user),p2)
+    p3_in_user = pose_trans(pose_inv(user),p3)
+    p4_in_user = pose_trans(pose_inv(user),p4)
+ 
+    curr_layer = curr_no //(no_row*no_col) 
+    no_in_layer = curr_no %(no_row*no_col) 
+    curr_row = (no_in_layer) % no_row 
+    curr_col = (no_in_layer) //no_row 
+
+    if no_row==1 :
+        no_row=2
+    if no_col==1:
+        no_col =2
+    
+    outpos1 = interpolate_pose(p1_in_user,p2_in_user,curr_row/(no_row-1))
+    outpos2 = interpolate_pose(p4_in_user,p3_in_user,curr_row/(no_row-1))
+    outpos3 = interpolate_pose(outpos1,outpos2,curr_col/(no_col-1))
+    outpos3[2] = outpos3[2] + height*curr_layer
+    # 把用户坐标系下的值转会base下并返回
+    return pose_trans(user,outpos3)
+end

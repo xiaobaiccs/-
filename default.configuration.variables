@@ -1,0 +1,109 @@
+<VariablesManager>
+  <Variable name="alarm_status" value="0" remarks="" favorite="false"/>
+  <Variable name="cnc_01_cam_far" value="[0.688, -0.13389, 0.46908, 3.14159, -0.00012, -3.14134]" remarks="" favorite="false"/>
+  <Variable name="cnc_01_cam_far_template" value="[0.75512, -0.05409, 0.06596, -3.13061, 0.04733, -1.56765]" remarks="" favorite="false"/>
+  <Variable name="cnc_01_cam_near" value="[0.68876, -0.13606, 0.32842, 3.14159, -0.00012, -3.14134]" remarks="" favorite="false"/>
+  <Variable name="cnc_01_cam_near_template" value="[0.74786, -0.02674, 0.05991, -3.13252, 0.06041, -1.56069]" remarks="" favorite="false"/>
+  <Variable name="cnc_cam_far" value="[0.69141, -0.15761, 0.48121, -3.1312, 0.03874, -3.13284]" remarks="" favorite="false"/>
+  <Variable name="cnc_cam_far_template" value="[0.76744, -0.04622, 0.06752, -3.11985, 0.04854, -1.55364]" remarks="" favorite="false"/>
+  <Variable name="cnc_cam_near" value="[0.69782, -0.16046, 0.33151, -3.13121, 0.0394, -3.13282]" remarks="" favorite="false"/>
+  <Variable name="cnc_cam_near_template" value="[0.76744, -0.05449, 0.06785, -3.124, 0.04393, -1.5556]" remarks="" favorite="false"/>
+  <Variable name="cnc_pick" value="[-0.61655, 0.24745, 0.39131, 3.13942, 0.01808, -1.54641]" remarks="" favorite="false"/>
+  <Variable name="cnc_pick_new" value="[0.66694, 0.19089, 0.21444, -3.13367, 0.02113, 3.13964]" remarks="" favorite="false"/>
+  <Variable name="cnc_put" value="[-0.61655, 0.24745, 0.39131, 3.13942, 0.01808, -1.54641]" remarks="" favorite="false"/>
+  <Variable name="cnc_put_new" value="[0.36029, 0.04373, 0.20532, -3.13659, -0.00134, -2.62751]" remarks="" favorite="false"/>
+  <Variable name="Recv_01_cam_table_far" value="[0.75512, -0.05409, 0.06596, -3.13061, 0.04733, -1.56765]" remarks="" favorite="false"/>
+  <Variable name="Recv_01_cam_table_near" value="[0.74786, -0.02674, 0.05991, -3.13252, 0.06041, -1.56069]" remarks="" favorite="false"/>
+  <Variable name="Recv_Cam" value="&quot;TRRP00000R00000045(005,767326,-32603,67809,-178981,2650,-89359)&quot;" remarks="" favorite="false"/>
+  <Variable name="Recv_Cam_table" value="[0.76733, -0.0326, 0.06781, -3.12381, 0.04625, -1.55961]" remarks="" favorite="false"/>
+  <Variable name="Recv_cam_table_far" value="[-0.29378, 0.17694, -0.03431, -178.75424, 2.78114, -89.01701]" remarks="" favorite="false"/>
+  <Variable name="Recv_cam_table_near" value="[-0.29331, 0.17744, -0.03491, -178.99202, 2.517, -89.12932]" remarks="" favorite="false"/>
+  <Variable name="rx" value="0.01101" remarks="" favorite="false"/>
+  <Variable name="ry" value="0.133" remarks="" favorite="false"/>
+  <Variable name="rz" value="0.22968" remarks="" favorite="false"/>
+  <Variable name="Send_Cam" value="&quot;TRR10000696046-013377600334520-017838900002444-0179768&quot;" remarks="" favorite="false"/>
+  <Variable name="station_number" value="2" remarks="" favorite="false"/>
+  <Variable name="suffix" value="&quot;_02&quot;" remarks="" favorite="false"/>
+  <Variable name="x" value="1060.63599" remarks="" favorite="false"/>
+  <Variable name="y" value="210.043" remarks="" favorite="false"/>
+  <Variable name="z" value="102.719" remarks="" favorite="false"/>
+  <Variable name="current_cam_pose" value="2" remarks="" favorite="false"/>
+  <Variable name="Conversion_method" value="1" remarks="" favorite="false"/>
+  <Variable name="cnc_01_pick_new" value="[0.36029, 0.04373, 0.20532, -3.13659, -0.00134, -2.62751]" remarks="" favorite="false"/>
+  <Variable name="cnc_01_put_new" value="[0.36029, 0.04373, 0.20532, -3.13659, -0.00134, -2.62751]" remarks="" favorite="false"/>
+  <Variable name="config_pose_var" value="[0.06855, 0.23759, 0.17689, -3.14151, 0.0047, -1.08164]" remarks="" favorite="false"/>
+  <Variable name="config_pose_var_1" value="[0.06855, 0.23759, 0.22689, -3.14151, 0.0047, -1.08164]" favorite="false"/>
+  <Variable name="config_pose_var_2" value="[0.2135, -0.8351, 0.30723, 3.13476, -0.0109, -1.61458]" favorite="false"/>
+  <Variable name="config_pose_var_3" value="[0.06581, -0.62644, 0.33093, 3.12714, 0.08229, -2.05562]" favorite="false"/>
+  <Variable name="config_pose_var_4" value="[0.06581, -0.62644, 0.33093, 3.12714, 0.08229, -2.05562]" favorite="false"/>
+  <Variable name="config_pose_var_5" value="[0.19375, -0.68561, 0.3072, 3.13466, -0.01088, -1.6146]" favorite="false"/>
+  <Variable name="config_pose_var_6" value="[0.2377, -0.68649, 0.27804, 3.13457, -0.01074, -1.61458]" favorite="false"/>
+  <Variable name="config_pose_var_7" value="[0.03303, -0.84432, 0.14794, 3.13455, -0.01076, -1.61461]" favorite="false"/>
+  <Variable name="cnc_02_cam_far" value="[0.69141, -0.15761, 0.48121, -3.1312, 0.03874, -3.13284]" remarks="" favorite="false"/>
+  <Variable name="cnc_02_cam_far_template" value="[0.76744, -0.04622, 0.06752, -3.11985, 0.04854, -1.55364]" remarks="" favorite="false"/>
+  <Variable name="cnc_02_cam_near" value="[0.69782, -0.16046, 0.33151, -3.13121, 0.0394, -3.13282]" remarks="" favorite="false"/>
+  <Variable name="cnc_02_cam_near_template" value="[0.76744, -0.05449, 0.06785, -3.124, 0.04393, -1.5556]" remarks="" favorite="false"/>
+  <Variable name="cnc_02_pick" value="[-0.61655, 0.24745, 0.39131, 3.13942, 0.01808, -1.54641]" remarks="" favorite="false"/>
+  <Variable name="cnc_02_put" value="[-0.61655, 0.24745, 0.39131, 3.13942, 0.01808, -1.54641]" remarks="" favorite="false"/>
+  <Variable name="Recv_02_cam_table_far" value="[0.76744, -0.04622, 0.06752, -3.11985, 0.04854, -1.55364]" remarks="" favorite="false"/>
+  <Variable name="Recv_02_cam_table_near" value="[0.76744, -0.05449, 0.06785, -3.124, 0.04393, -1.5556]" remarks="" favorite="false"/>
+  <Variable name="cnc_02_pick_new" value="[0.01435, -0.76107, 0.16512, -3.12391, 0.00711, -1.57542]" remarks="" favorite="false"/>
+  <Variable name="cnc_02_put_new" value="[0.01435, -0.76107, 0.16512, -3.12391, 0.00711, -1.57542]" remarks="" favorite="false"/>
+  <Variable name="来料层数" value="7" remarks="来料层数5-7" favorite="false"/>
+  <Variable name="循环次数" value="0" remarks="" favorite="false"/>
+  <Variable name="当前层数" value="7" remarks="" favorite="false"/>
+  <Variable name="config_pose_var_8" value="[0.03017, 0.62838, 0.32578, -3.13946, 0.01236, 0.02143]" remarks="" favorite="false"/>
+  <Variable name="config_pose_var_9" value="[0.03202, 0.63391, 0.17677, -3.13973, 0.01232, 0.02151]" favorite="false"/>
+  <Variable name="config_pose_var_10" value="[0.14184, 0.67557, 0.13799, -3.13981, 0.0129, 0.01314]" favorite="false"/>
+  <Variable name="cnc_03_cam_far" value="[0.47942, 0.25766, 0.37748, -3.14149, -0.00013, 3.09775]" remarks="" favorite="false"/>
+  <Variable name="cnc_03_cam_far_template" value="[0.54481, 0.36819, -0.0377, 3.14046, 0.04561, -1.61633]" remarks="" favorite="false"/>
+  <Variable name="cnc_03_cam_near" value="[0.48023, 0.2537, 0.22914, -3.14148, -0.00014, 3.09779]" remarks="" favorite="false"/>
+  <Variable name="cnc_03_cam_near_template" value="[0.54433, 0.35961, -0.03748, 3.1402, 0.04868, -1.61867]" remarks="" favorite="false"/>
+  <Variable name="cnc_03_pick" value="[0.3666, -0.76093, 0.37453, -3.14149, 0.00541, -3.11905]" remarks="" favorite="false"/>
+  <Variable name="cnc_03_put" value="[0.3666, -0.76093, 0.37453, -3.14149, 0.00541, -3.11905]" remarks="" favorite="false"/>
+  <Variable name="Recv_03_cam_table_far" value="[0.54481, 0.36819, -0.0377, 3.14046, 0.04561, -1.61633]" remarks="" favorite="false"/>
+  <Variable name="Recv_03_cam_table_near" value="[0.54433, 0.35961, -0.03748, 3.1402, 0.04868, -1.61867]" remarks="" favorite="false"/>
+  <Variable name="cnc_03_pick_new" value="[0.01435, -0.76107, 0.16512, -3.12391, 0.00711, -1.57542]" remarks="" favorite="false"/>
+  <Variable name="cnc_03_put_new" value="[0.01435, -0.76107, 0.16512, -3.12391, 0.00711, -1.57542]" remarks="" favorite="false"/>
+  <Variable name="cnc_04_cam_far" value="[0.24176, -0.67955, 0.23294, 3.13448, -0.01068, -1.61458]" remarks="" favorite="false"/>
+  <Variable name="cnc_04_cam_far_template" value="[0.50691, -0.74829, -0.24076, -3.13843, -0.0233, -0.00037]" remarks="" favorite="false"/>
+  <Variable name="cnc_04_cam_near" value="[0.24177, -0.65957, 0.20376, 3.13462, -0.01087, -1.61458]" remarks="" favorite="false"/>
+  <Variable name="cnc_04_cam_near_template" value="[0.4734, -0.78298, -0.24057, -3.13672, 0.00194, 0.03464]" remarks="" favorite="false"/>
+  <Variable name="cnc_04_pick" value="[0.20851, 0.7683, 0.19946, -3.14007, 0.01296, 0.01299]" remarks="" favorite="false"/>
+  <Variable name="cnc_04_put" value="[0.20851, 0.7683, 0.19946, -3.14007, 0.01296, 0.01299]" remarks="" favorite="false"/>
+  <Variable name="Recv_04_cam_table_far" value="[0.50691, -0.74829, -0.24076, -3.13843, -0.0233, -0.00037]" remarks="" favorite="false"/>
+  <Variable name="Recv_04_cam_table_near" value="[0.50737, -0.74831, -0.24171, -3.13671, -0.02175, -0.00248]" remarks="" favorite="false"/>
+  <Variable name="cnc_04_pick_new" value="[0.01435, -0.76107, 0.16512, -3.12391, 0.00711, -1.57542]" remarks="" favorite="false"/>
+  <Variable name="cnc_04_put_new" value="[0.01435, -0.76107, 0.16512, -3.12391, 0.00711, -1.57542]" remarks="" favorite="false"/>
+  <Variable name="cnc_05_cam_far" value="[-0.40216, 0.24046, 0.5585, -3.1395, 0.01295, 1.57922]" remarks="" favorite="false"/>
+  <Variable name="cnc_05_cam_far_template" value="[-0.67405, 0.33257, -0.00238, -3.12742, 0.00215, 0.06208]" remarks="" favorite="false"/>
+  <Variable name="cnc_05_cam_near" value="[-0.40217, 0.24046, 0.47823, -3.13947, 0.01294, 1.57922]" remarks="" favorite="false"/>
+  <Variable name="cnc_05_cam_near_template" value="[-0.67519, 0.3322, -0.00301, -3.12283, -0.00028, 0.06175]" remarks="" favorite="false"/>
+  <Variable name="cnc_05_pick" value="[-0.72006, -0.09772, 0.42238, -3.13724, 0.01801, 0.02118]" remarks="" favorite="false"/>
+  <Variable name="cnc_05_put" value="[-0.72006, -0.09772, 0.42238, -3.13724, 0.01801, 0.02118]" remarks="" favorite="false"/>
+  <Variable name="Recv_05_cam_table_far" value="[-0.67405, 0.33257, -0.00238, -179.18797, 0.12319, 3.55692]" remarks="" favorite="false"/>
+  <Variable name="Recv_05_cam_table_near" value="[-0.67519, 0.3322, -0.00301, -178.92497, -0.01604, 3.53801]" remarks="" favorite="false"/>
+  <Variable name="cnc_05_pick_new" value="[-0.72324, -0.09654, 0.4203, -3.13944, 0.01303, 0.01767]" remarks="" favorite="false"/>
+  <Variable name="cnc_05_put_new" value="[-0.72324, -0.09654, 0.4203, -3.13944, 0.01303, 0.01767]" remarks="" favorite="false"/>
+  <Variable name="cnc_02_pick_2" value="[-0.5974, -0.19696, 0.39552, 3.13262, 0.01492, -1.54317]" remarks="" favorite="false"/>
+  <Variable name="cnc_02_put_2" value="[-0.5974, -0.19696, 0.39552, 3.13262, 0.01492, -1.54317]" remarks="" favorite="false"/>
+  <Variable name="cnc_03_pksoak2_2Pickdrop" value="[-0.09397, -0.78588, 0.37258, 3.13591, 0.00512, -3.11755]" remarks="" favorite="false"/>
+  <Variable name="cnc_03_pksoak2_2punce" value="[-0.09395, -0.78624, 0.44289, 3.13568, 0.0051, -3.11755]" remarks="" favorite="false"/>
+  <Variable name="config_pose_var_11" value="[-0.09505, -0.77272, 0.4425, 3.14136, 0.00526, -3.11902]" remarks="" favorite="false"/>
+  <Variable name="config_pose_var_12" value="[-0.09505, -0.77276, 0.37219, 3.14158, 0.00528, -3.11902]" favorite="false"/>
+  <Variable name="cnc_02_pksoak1_2Pickdrop" value="[-0.60095, -0.21805, 0.3866, 3.14028, 0.01752, -1.54451]" remarks="" favorite="false"/>
+  <Variable name="cnc_02_pksoak1_2safe" value="[-0.60099, -0.21802, 0.44206, 3.14033, 0.01756, -1.54451]" remarks="" favorite="false"/>
+  <Variable name="第一次抓取杯号记忆" value="1" remarks="" favorite="false"/>
+  <Variable name="第二次抓取杯号记忆" value="2" remarks="" favorite="false"/>
+  <Variable name="第三次抓取杯号记忆" value="3" remarks="" favorite="false"/>
+  <Variable name="第四次抓取杯号记忆" value="4" remarks="" favorite="false"/>
+  <Variable name="第五次抓取杯号记忆" value="5" remarks="" favorite="false"/>
+  <Variable name="第六次抓取杯号记忆" value="6" remarks="" favorite="false"/>
+  <Variable name="当前停车位_调度" value="1" remarks="" favorite="false"/>
+  <Variable name="抓放AGV置台顺序_调度" value="1" remarks="" favorite="false"/>
+  <Variable name="no_row" value="4" remarks="" favorite="false"/>
+  <Variable name="no_col" value="3" remarks="" favorite="false"/>
+  <Variable name="curr_no_up" value="0" remarks="" favorite="false"/>
+  <Variable name="pick_dry_x" value="[0.66694, 0.19089, 0.21444, -3.13367, 0.02113, 3.13964]" remarks="" favorite="false"/>
+  <Variable name="pick_dry_x上方" value="[0.66694, 0.19089, 0.28444, -3.13367, 0.02113, 3.13964]" remarks="" favorite="false"/>
+</VariablesManager>

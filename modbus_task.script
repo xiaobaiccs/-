@@ -1,0 +1,96 @@
+# ==================== Modbus操作函数 ====================
+def modbus_write_with_retry(reg_type, addr, value):
+    """带重试的Modbus写操作 (6.1.6)"""
+    retry = 0
+    while retry < MODBUS_CONFIG["max_retry"]:
+        if not state.is_connected:
+            log_error("写操作失败：未连接AGV")
+            return False
+        
+        # 获取寄存器地址
+        reg_addr = MODBUS_CONFIG["regs"][f"{reg_type}_regs"][addr]
+        
+        try:
+            # 写入寄存器 (6.1.14)
+            if reg_type == "holding":
+                modbus_set_slave_register(
+                    signal_name=f"holding_{addr}",
+                    register_address=reg_addr,
+                    value=value
+                )
+                log_info(f"写成功：{reg_type}寄存器{reg_addr}，值{value}")
+                
+                # 更新全局变量 (5.43)
+                write_output_integer_register(
+                    address=int(MODBUS_CONFIG["global_var_prefix"] + "2"),
+                    value=-1
+                )
+                return True
+        except Exception as e:
+            log_error(f"写失败：{reg_type}寄存器{reg_addr}（错误：{str(e)}）")
+            sleep(MODBUS_CONFIG["reconnect_interval"])
+            retry += 1
+    
+    log_error("重试次数已达上限，写操作失败")
+    state.is_connected = False
+    return False
+
+def modbus_read_with_retry(reg_type, addr):
+    """带重试的Modbus读操作 (6.1.4)"""
+    retry = 0
+    while retry < MODBUS_CONFIG["max_retry"]:
+        if not state.is_connected:
+            log_error("读操作失败：未连接AGV")
+            return None
+        
+        # 获取寄存器地址
+        reg_addr = MODBUS_CONFIG["regs"][f"{reg_type}_regs"][addr]
+        
+        try:
+            # 读取寄存器值 (6.1.12)
+            value = modbus_read_signal_value(
+                signal_name=f"input_{addr}",
+                error_source=0
+            )
+            if value is not None:
+                return value
+        except Exception as e:
+            log_error(f"读失败：{reg_type}寄存器{reg_addr}（错误：{str(e)}）")
+        
+        sleep(MODBUS_CONFIG["reconnect_interval"])
+        retry += 1
+    
+    log_error("重试次数已达上限，读操作失败")
+    return None
+
+
+def goto_target_position():
+    global position
+    """移动到目标位置 (6.2.3)"""
+    if not isinstance(position, int) or position < 0:
+        log_error("无效的目标位置")
+        return False
+    
+    # 写入目标位置到控制寄存器
+    if not modbus_write_with_retry("holding", "station_move", position):
+        return False
+    
+    status = -1
+    while status != 4:
+        status = modbus_read_with_retry("input", "move_status")
+        if status is None:
+            continue
+        
+        if status == 0:  # 停止状态
+            log_info("AGV已停止")
+            return True
+        elif status == 2:  # 移动中
+            log_info("AGV正在移动...")
+        elif status == 4:  # 到达目标
+            log_info("AGV已到达目标位置")
+            return True
+    
+    log_error("等待AGV到达目标位置超时")
+    return False
+
+goto_target_position()

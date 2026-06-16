@@ -1,0 +1,56 @@
+import logging
+import os
+from datetime import datetime, timedelta
+
+# 日志存放目录
+log_dir = "/rbctrl/EliRobot_share/program/logs"
+os.makedirs(log_dir, exist_ok=True)
+
+def get_log_filepath():
+    """获取当天的日志文件路径"""
+    today_str = datetime.now().strftime("%Y-%m-%d")
+    return os.path.join(log_dir, "app_" + today_str + ".log")
+
+def setup_logger():
+    """设置日志记录器"""
+    log_filepath = get_log_filepath()
+    
+    logger = logging.getLogger()
+    logger.setLevel(logging.INFO)
+
+    # 移除已有的 Handler，防止重复添加
+    if logger.hasHandlers():
+        logger.handlers.clear()
+
+    handler = logging.FileHandler(log_filepath, encoding="utf-8")
+    handler.setFormatter(logging.Formatter('[%(asctime)s] %(message)s', '%Y-%m-%d %H:%M:%S'))
+    
+    logger.addHandler(handler)
+
+def log_print(*args):
+    """记录日志"""
+    setup_logger()  # 确保每次都检查是否是新的日志文件
+    message = " ".join(map(str, args))
+    logging.info(message)
+
+# 删除 15 天前的日志文件
+def clean_old_logs():
+    cutoff_date = datetime.now().date() - timedelta(days=15)
+
+    for filename in os.listdir(log_dir):
+        if filename.startswith("app_") and filename.endswith(".log"):
+            try:
+                file_date_str = filename[4:14]  # 提取日期部分 2025-03-06
+                file_date = datetime.strptime(file_date_str, "%Y-%m-%d").date()
+
+                if file_date < cutoff_date:
+                    os.remove(os.path.join(log_dir, filename))
+                    print("已删除日志文件: " + filename)
+            except Exception as e:
+                print("删除日志 " + filename + " 失败: " + str(e))
+
+# 先清理旧日志
+clean_old_logs()
+
+# 记录日志
+log_print("任务程序日志记录启动")

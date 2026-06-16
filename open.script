@@ -1,0 +1,18 @@
+OPEN_CMD = bytes.fromhex("0106006C00018817")  # 打开指令（字节流）
+CLOSE_CMD = bytes.fromhex("0106006C0002C816") # 关闭指令（字节流）
+ONPOSE = bytes.fromhex("010300A2000125E8")    # 到位指令（字节流）
+
+# ==================== RS485辅助函数 ====================
+def send_hex_command(cmd_bytes):
+    ret = serial_write(cmd_bytes, port="/dev/ttyS2")
+    if not ret:
+        textmsg("发送失败")
+
+# ==================== 主程序 ====================
+send_hex_command(OPEN_CMD)
+recv_data = serial_read(512, is_number=False, timeout=1.0)
+if recv_data:
+    textmsg("接收数据: " + recv_data.hex())
+    # 检查到位信号
+    if recv_data == ONPOSE:
+        textmsg("设备已打开到位")

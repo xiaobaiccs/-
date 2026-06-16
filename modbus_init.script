@@ -1,0 +1,74 @@
+MODBUS_CONFIG = {
+    "ip": "192.168.100.200",
+    "port": 502,
+    "slave_id": 255,  # 从站ID
+    "regs": {
+        "holding_regs": {"station_move": 109},  # 控制寄存器地址
+        "input_regs": {
+            "move_status": 16,    # 移动状态地址
+            "cur_position": 31     # 当前位置地址
+        }
+    },
+    "global_var_prefix": "I",
+    "check_interval": 1.0,        # 主循环间隔(秒)
+    "reconnect_interval": 0.1,    # 重连间隔(秒)
+    "max_retry": 5                # 最大重试次数
+}
+
+
+class ModbusState:
+    def __init__(self):
+        self.is_connected = False
+        self.ctx = None  # Modbus上下文
+        self.ctrl_cache = {"station_move": -1}
+        self.status_cache = {"move_status": -1}
+
+state = ModbusState()
+
+
+
+# ==================== 工具函数 ====================
+def log_info(msg):
+    textmsg(f"[INFO] {msg}")
+
+def log_error(msg):
+    textmsg(f"[ERROR] {msg}")
+
+def safe_reconnect():
+    """安全重连函数 (6.1.17)"""
+    log_info("尝试连接AGV...")
+    
+    try:
+        # 删除旧信号 (6.1.2)
+        for reg_type in ["holding", "input"]:
+            for addr in MODBUS_CONFIG["regs"][f"{reg_type}_regs"]:
+                modbus_delete_signal(f"{reg_type}_{addr}")
+        
+        # 添加新信号 (6.1.1)
+        for reg_type, regs in MODBUS_CONFIG["regs"].items():
+            for name, addr in regs.items():
+                modbus_add_signal(ip=MODBUS_CONFIG["ip"],slave_number=MODBUS_CONFIG["slave_id"],signal_address=addr,signal_type=3 if "holding" in reg_type else 2,signal_name=f"{reg_type}_{name}",port=MODBUS_CONFIG["port"])
+        
+        # 重置连接 (6.1.17)
+        modbus_reset_connection(MODBUS_CONFIG["ip"])
+        state.is_connected = True
+        log_info("AGV连接成功")
+        return True
+    except Exception as e:
+        log_error(f"连接失败：{str(e)}")
+        state.is_connected = False
+        return False
+
+def main():
+    # 初始化全局变量 (5.43)
+
+    # 初始连接
+    if not safe_reconnect():
+        while not safe_reconnect():
+            log_error("初始连接失败，重连中...")
+            sleep(MODBUS_CONFIG["reconnect_interval"])
+    
+
+
+# 启动主线程 (9.1.1)
+start_thread(main,(), detach_mode=False)
